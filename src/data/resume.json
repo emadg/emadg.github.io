@@ -2,14 +2,14 @@
   "$schema": "./schemas/resume.schema.json",
   "basics": {
     "name": "Emad Gohari",
-    "headline": "Senior Machine Learning Engineer",
+    "headline": "Senior Machine Learning Engineer · ML Systems, NLP, LLMs",
     "location": "Toronto, ON, Canada",
     "email": "E.Gohari.B@gmail.com",
     "github": "github.com/emadg",
     "linkedin": "linkedin.com/in/emad-gohari",
     "website": "EmadGohari.com"
   },
-  "summary": "Senior Machine Learning Engineer with **approximately eight years of experience** in applied ML, NLP, and LLM systems. At Thomson Reuters Labs, built **production report-summarization components**, reusable entity-resolution data and retraining workflows, and agent configuration and evaluation tooling. Combines hands-on Python engineering with model experimentation, domain-expert evaluation, and collaboration across research and product teams.",
+  "summary": "Senior Machine Learning Engineer with **approximately eight years of professional experience** across applied ML, NLP, information retrieval, and LLM systems. At Thomson Reuters Labs, built **production report-summarization components**, configurable agent experimentation and evaluation tooling, and reusable entity-resolution data, training, and evaluation workflows. Combines hands-on Python engineering and model experimentation with **technical workstream leadership**, sensitive-data research infrastructure, and collaboration across researchers, subject-matter experts, and product engineers. Earlier work includes transformer fine-tuning, domain-specific language understanding, and academic research in question answering and knowledge representation.",
   "skills": [
     {
       "category": "Languages & Data",
@@ -19,7 +19,12 @@
         "PostgreSQL",
         "pandas",
         "NumPy",
-        "Spark/PySpark"
+        "Spark/PySpark",
+        "XML/JSON Processing",
+        "Annotation Schema Design",
+        "Java",
+        "Scala",
+        "Bash"
       ]
     },
     {
@@ -28,21 +33,42 @@
         "PyTorch",
         "Hugging Face Transformers",
         "T5 Fine-Tuning",
+        "Word2Vec",
+        "LSTM",
         "Text Classification",
+        "Sentence Embeddings",
+        "Clustering Experiments",
         "Information Retrieval",
+        "Entity-Resolution Data Workflows",
         "scikit-learn",
-        "XGBoost"
+        "XGBoost",
+        "spaCy",
+        "NLTK"
       ]
     },
     {
-      "category": "LLM Systems & Evaluation",
+      "category": "LLM Systems",
       "items": [
         "PydanticAI",
+        "Agent Configuration & Tool Wiring",
         "Prompt & Context Engineering",
         "Source-Grounded Summarization",
-        "SME Evaluation",
+        "LLM Verification & Citations",
         "GPT-4",
-        "Claude Sonnet"
+        "Claude Sonnet",
+        "OpenAI API",
+        "Bing Search API"
+      ]
+    },
+    {
+      "category": "Evaluation & Experimentation",
+      "items": [
+        "SME Evaluation Automation",
+        "LLM-as-Judge Tooling",
+        "Model Comparison (Quality, Latency, Cost)",
+        "BLEURT",
+        "F1, ROC-AUC, MRR, MAP, Recall@k (Working Knowledge)",
+        "Model Interpretability Testing"
       ]
     },
     {
@@ -51,8 +77,26 @@
         "AWS SageMaker Studio & Pipelines",
         "MLflow",
         "CloudFormation",
-        "Snowflake (Proofs of Concept)",
-        "Poetry"
+        "AWS S3 & EMR",
+        "Reusable Training & Evaluation Pipelines",
+        "Snowflake Processing & Training (Proofs of Concept)",
+        "Poetry",
+        "Elasticsearch",
+        "OpenSearch Setup Contributions",
+        "CI/CD Contributions"
+      ]
+    },
+    {
+      "category": "Research & Engineering Practices",
+      "items": [
+        "Knowledge Representation",
+        "Ontology Generation & Knowledge Graphs (Research)",
+        "Research-to-Engineering Implementation",
+        "Requirements Clarification",
+        "Code Review",
+        "Technical Documentation",
+        "SME & Product Feedback",
+        "Colleague Enablement"
       ]
     }
   ],
@@ -62,37 +106,25 @@
       "location": "Toronto, Canada",
       "role": "Senior Machine Learning Engineer II (Research)",
       "period": "Jul 2021 - Present",
-      "description": "Applied ML at Thomson Reuters Labs for CLEAR due diligence and investigation workflows and Checkpoint tax-research search. Used **SQL/PostgreSQL for entity-resolution data analysis and name/address candidate blocking** before downstream matching and ranking.",
+      "description": "Applied ML engineering at Thomson Reuters Labs for CLEAR due diligence and investigation workflows and Checkpoint tax-research search, spanning research infrastructure, model workflows, production GenAI components, and evaluation tooling. Used **SQL/PostgreSQL for data selection and grouped analysis** in entity-resolution training workflows, and name/address blocking to retrieve hundreds or a few thousand candidate entities from an **approximately 800M-entity database** for downstream matching and ranking.",
       "projects": [
         {
-          "name": "CLEAR Business AI: Report Summarization",
-          "period": "2024 - 2025",
-          "stage": "production",
-          "description": "Built **reusable XML and adverse-record extraction** for production business-report summarization, supplying focused context to targeted LLM calls. Integrated Bing Search with LLM verification to distinguish similarly named entities and linked generated claims to report sources.",
-          "highlights": [
-            "Refined extraction and prompts through SME annotation rounds and product feedback; contributed automated checks, security remediation, and a Python 3.11 upgrade."
-          ],
-          "tech": [
-            "Python",
-            "XML Processing",
-            "GPT-4",
-            "Claude Sonnet",
-            "Bing Search API"
-          ]
-        },
-        {
-          "name": "Entity-Resolution Training & Evaluation Workflows",
+          "name": "CLEAR Entity-Resolution Training & Evaluation Workflows",
           "period": "2026",
           "stage": "internal",
-          "description": "Designed, implemented, and tested an **on-demand SageMaker retraining workflow**, converting researchers' feature-generation, training, and metric-calculation code into reusable pipeline steps. Enabled parallel experiments with MLflow tracking and reproducible hypothesis testing.",
+          "description": "Replaced manually orchestrated research steps with repeatable workflows for entity-resolution training, evaluation, and experimentation. SageMaker workflow delivery and Snowflake proofs of concept were separate phases.",
           "highlights": [
-            "Delivered an initial matcher-evaluation component with optional training to evaluate existing models without retraining. Separately implemented Snowflake processing and training proofs of concept."
+            "Designed, proposed, implemented, and tested an **on-demand SageMaker retraining workflow**, turning researchers' feature-generation, training, and metric-calculation code into reusable pipeline steps.",
+            "Enabled **parallel training experiments with MLflow tracking**, reducing manual orchestration and supporting reproducible hypothesis testing. Researcher turnaround per experiment round improved by an **estimated approximately 40%**.",
+            "Extended **reusable Python, Poetry-based, and PySpark processing components** in an existing SageMaker DAG pipeline repository.",
+            "Implemented **Snowflake processing and training proofs of concept**, assessed compatibility gaps for AWS research workflows, and independently built out training-pipeline components.",
+            "Delivered an initial matcher-evaluation component and made training optional so the workflow could **evaluate an existing model without retraining**."
           ],
           "tech": [
             "Python",
             "AWS SageMaker Pipelines",
-            "MLflow",
             "PySpark",
+            "MLflow",
             "Snowflake",
             "Poetry"
           ]
@@ -101,29 +133,87 @@
           "name": "CLEAR Investigative-Agent Configuration & Evaluation",
           "period": "2025 - 2026",
           "stage": "internal",
-          "description": "Designed and implemented the initial **YAML-configurable PydanticAI agent factory**, centralizing prompts, tool descriptions and availability, and agent wiring for repeatable experimentation.",
+          "description": "Built agent experimentation and internal expert-evaluation tooling for investigative workflows involving relevant records, relationships, and web evidence. The initial factory and SME evaluation work was documented in Q3-Q4 2025. Supported an evaluation team of approximately 120 SMEs.",
           "highlights": [
-            "Automated SME evaluation preparation and task creation on an existing annotation platform, including parallel agent runs and trace-to-HTML conversion, helping keep **seven evaluation rounds on schedule**."
+            "Automated SME evaluation preparation and task creation on an existing annotation platform, including parallel agent runs and trace-to-HTML conversion, helping keep **seven evaluation rounds on schedule**.",
+            "Designed and implemented the **initial YAML-configurable PydanticAI agent factory**, centralizing prompts, tool descriptions and availability, and agent wiring to support repeatable experimentation.",
+            "Migrated existing LLM-as-judge evaluation code into an organized repository to **support reuse and prepare for future CI/CD integration**.",
+            "Enabled a colleague to **operate the evaluation workflow independently** and coordinated with the evaluation team to resolve setup and execution issues.",
+            "Helped gather law-enforcement and government investigation scenarios, demonstrate an early agent prototype, and **collect customer feedback** with product colleagues."
           ],
           "tech": [
             "Python",
             "PydanticAI",
             "YAML",
             "Claude",
-            "SME Evaluation Automation"
+            "annotation-platform API integration",
+            "LLM-as-judge evaluation"
           ]
         },
         {
-          "name": "Entity-Resolution Data & Research Infrastructure",
+          "name": "CLEAR Business AI: GenAI Report Summarization",
+          "period": "2024 - 2025",
+          "stage": "production",
+          "description": "Contributed components to a customer-facing production capability that turns extensive business records into concise, source-grounded summaries for due-diligence analysts. Work spanned development in 2024 and delivery, integration, and maintenance support in 2025.",
+          "highlights": [
+            "Built **reusable XML and adverse-record extraction** for CLEAR business-report summarization in production, supplying focused context to targeted LLM calls and integrating components into the report-generation pipeline.",
+            "Integrated Bing Search with an LLM verification step to distinguish similarly named people and businesses, and **linked generated summary claims to source locations** in the report.",
+            "Refined extraction logic and system prompts through **SME annotation rounds and product feedback**, translating section-level requirements and exemplar summaries into implementation changes.",
+            "Compared GPT-4 and Claude Sonnet summary outputs using **quality review, latency, and cost considerations** to inform model selection.",
+            "Contributed to **production hardening** through a Python 3.11 upgrade, automated checks, security-finding remediation, and model-registry registration; partnered with an engineer on CI/CD work.",
+            "Supported Product Engineering integration and testing of the Grounding with Bing Search API replacement, coordinating configuration requirements and checking tests for **production continuity**.",
+            "Contributed to **26+ user stories** spanning features, infrastructure, fixes, and QA."
+          ],
+          "tech": [
+            "Python",
+            "XML processing",
+            "GPT-4",
+            "Claude Sonnet",
+            "Bing Search API",
+            "prompt and context engineering"
+          ]
+        },
+        {
+          "name": "CLEAR Entity-Resolution Data & Research Infrastructure",
           "period": "2022 - 2024",
           "stage": "internal",
-          "description": "Led **gold-data preparation** and converted research scripts into reusable processing modules. Defined a versioned JSON schema reconciling two incompatible annotation sources, with Spark/Python workflows to normalize, merge, and surface conflicting records. Designed a **PII-isolated AWS research environment** and automated repeatable, scheduled processing with SageMaker Pipelines.",
+          "description": "Built internal data and research infrastructure to make sensitive entity data and incompatible annotations usable for model development. Led data-preparation and modularization workstreams in collaboration with researchers.",
+          "highlights": [
+            "Defined a **versioned JSON schema** reconciling two structurally incompatible annotation sources and built Spark/Python workflows to ingest, normalize, merge, and surface conflicting records.",
+            "**Led gold-data preparation** and converted research scripts and notebooks into reusable processing modules for entity-resolution experimentation.",
+            "Designed a **PII-isolated AWS research environment** using SageMaker Studio, CloudFormation, and researcher-specific profiles for experimentation with sensitive entity data.",
+            "Automated a previously manual data workflow with SageMaker Pipelines, making processing **repeatable and scheduled**.",
+            "**Led requirements finalization and documentation** for a name-normalization library, helped structure its implementation, and advised technical direction with research colleagues.",
+            "Helped stand up OpenSearch, contributed AWS/repository setup and API design, and debugged Spark issues with researchers."
+          ],
           "tech": [
             "Python",
             "Spark/PySpark",
-            "AWS SageMaker Studio & Pipelines",
+            "AWS SageMaker Studio",
+            "AWS SageMaker Pipelines",
             "CloudFormation",
-            "JSON Schema"
+            "pandas",
+            "JSON schema design",
+            "OpenSearch",
+            "API Design"
+          ]
+        },
+        {
+          "name": "Checkpoint: General Document Promotion for Tax Research",
+          "period": "2021",
+          "stage": "internal",
+          "description": "Developed offline components to promote appropriate conceptual tax-research content for general queries and users unfamiliar with specialist terminology. Delivered components to Product Engineering by October 2021, contributing to the broader Checkpoint search improvement.",
+          "highlights": [
+            "**Led development of a rules-based General Document classifier** to identify and filter landing documents for promotion in Checkpoint search, including offline processing of two federal sources.",
+            "Ran document-classification experiments, including **unsupervised clustering**, that helped focus the team's research and contributed code and algorithms to the delivered search improvement.",
+            "Worked within an **approximately 100 ms search request-path latency budget**."
+          ],
+          "tech": [
+            "Python",
+            "document classification",
+            "rules/heuristics",
+            "sentence embeddings",
+            "clustering experiments"
           ]
         }
       ]
@@ -139,7 +229,10 @@
           "name": "Automated Question Generation from Documents",
           "period": "2020",
           "stage": "research",
-          "description": "**Fine-tuned T5** for question generation from documents, experimented with input representations, and evaluated generated text with BLEURT in a university research collaboration.",
+          "description": "Developed question-generation models to support question-answering data preparation in a research collaboration with university partners.",
+          "highlights": [
+            "**Fine-tuned T5** for question generation from documents, experimented with input representations, and evaluated generated text with BLEURT in a university research collaboration."
+          ],
           "tech": [
             "Python",
             "PyTorch",
@@ -149,10 +242,13 @@
           ]
         },
         {
-          "name": "Domain-Specific Language Understanding",
+          "name": "Domain-Specific Natural-Language Understanding",
           "period": "2019",
           "stage": "research",
-          "description": "Trained domain-specific **Word2Vec embeddings and LSTM-based NLU models**, with detailed testing of model behavior and interpretability.",
+          "description": "Developed domain-specific NLP models and examined their behavior and interpretability.",
+          "highlights": [
+            "Trained domain-specific **Word2Vec embeddings and LSTM-based NLU models**, with detailed testing of model behavior and interpretability."
+          ],
           "tech": [
             "Python",
             "PyTorch",
@@ -163,13 +259,33 @@
       ]
     }
   ],
+  "research_projects": [
+    {
+      "name": "Conversational Question Answering & Knowledge Representation",
+      "period": "2018",
+      "stage": "research",
+      "description": "Academic/industry research on question and intent interpretation using document analysis and structured knowledge.",
+      "highlights": [
+        "Developed a conversational question-answering system combining syntactic and semantic document analysis, **LSTM-based text tagging**, and semi-automatically generated ontologies for question and intent interpretation.",
+        "Experimented with knowledge graphs for knowledge representation in the research system."
+      ],
+      "tech": [
+        "Python",
+        "spaCy",
+        "LSTM",
+        "text tagging",
+        "semi-automatic ontology generation",
+        "knowledge-graph experimentation"
+      ]
+    }
+  ],
   "education": [
     {
       "institution": "York University",
       "location": "Toronto, Canada",
       "degree": "M.Sc. in Computer Science",
       "period": "2014 - 2018",
-      "grade": null,
+      "grade": "8.17 / 9",
       "note": "Thesis: Interactive Question Answering Using Frame-based Knowledge Representation"
     },
     {
@@ -177,7 +293,7 @@
       "location": "Tehran, Iran",
       "degree": "B.Sc. in Computer Engineering",
       "period": "2010 - 2014",
-      "grade": null,
+      "grade": "17.18 / 20",
       "note": ""
     }
   ],
@@ -186,6 +302,24 @@
       "title": "Question-worthy Sentence Selection for Question Generation",
       "venue": "Canadian AI 2020",
       "year": "2020",
+      "note": "co-authored"
+    },
+    {
+      "title": "Interactive Question Answering Using Frame-based Knowledge Representation",
+      "venue": "York University M.Sc. Thesis",
+      "year": "2018",
+      "note": ""
+    },
+    {
+      "title": "Time Aware Topic-based Recommender System",
+      "venue": "Big Data & Information Analytics",
+      "year": "2016",
+      "note": "co-authored"
+    },
+    {
+      "title": "A Study on Prediction of User's Tendency Toward Purchases in Websites based on Behavior Models",
+      "venue": "Information and Knowledge Technology (IKT), 6th Conference, IEEE",
+      "year": "2014",
       "note": "co-authored"
     }
   ]

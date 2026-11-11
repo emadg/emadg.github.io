@@ -64,7 +64,11 @@ All resume content lives in **`src/data/resume.json`**. Edit the JSON and the si
 
 Text in `summary`, experience `description`, and project `description`/`highlights` accepts `**bold**` markup. Use it for the key outcome of each project.
 
+Keep the default `resume.json` and both public PDFs comprehensive, with no page-count limit. Include all degrees, GPAs, publications, and relevant supported project contributions, strengths, and benefits from the master source. Preserve technical leadership, collaboration, research, and production details rather than shortening the default resume for an application. Create shorter application-specific variants separately; do not trim the default resume without Emad's request.
+
 `src/data/master-resume.json` contains the compact v2 factual source for tailoring applications; the site does not render it. Projects contain candidate bullets labeled `ready`, `optional`, or `confirm_before_use`, with evidence references and scope notes. Use `tailoring_profiles`, `metric_options`, and `claim_controls` to select supported claims and preserve contribution boundaries. Evidence references resolve in the upstream full source identified by `meta.source`; they are not missing local records.
+
+Keep the master source intact when changing presentation. Preserve unresolved claims there and follow their usage controls in the public resume. The optional `research_projects` array presents research separately from employment when employer attribution is unresolved. Both PDF layouts render those projects; the website includes them and all project highlights in its project list.
 
 The homepage headline, introduction, page title, and description also use `resume.json`, so the website and PDF share the same public profile. After updating it, regenerate both downloads with `npm run pdf` and `npm run pdf -- --ats` before building the site.
 
@@ -213,12 +217,12 @@ npm run pdf -- --data ./applications/acme/resume.json --out ./applications/acme/
 npm run pdf -- --ats --data ./applications/acme/resume.json --out ./applications/acme/resume-ats.pdf
 npm run pdf -- --help
 
-# Auto-fit is on for the default layout; ATS uses 100% unless --zoom is supplied
+# Public exports use 100%; --no-fit disables auto-fit for custom --data variants
 npm run pdf -- --no-fit
 npm run pdf -- --zoom 0.97
 ```
 
-**Layouts:** default keeps the original DoorDash sans-serif/serif design. Regular ATS has 15 pt section headings, 11 pt body text, two-column contacts, stacked job dates/full locations, and inline project metadata. `--ats --compact` uses 10 pt body text, 9.5 pt project descriptions/highlights, and tighter spacing for longer content. Compact ATS places the headline/location beside the name, keeps job/education dates and locations inline with their titles, and displays GPA/education notes as bullets. ATS uses the same Arial/Liberation Sans font; no custom fonts are required. Default auto-fit remains 94-103%; ATS stays at 100% unless `--zoom` is specified.
+**Layouts:** default keeps the original DoorDash sans-serif/serif design. Regular ATS has 15 pt section headings, 11 pt body text, two-column contacts, stacked job dates/full locations, and inline project metadata. `--ats --compact` uses 10 pt body text, 9.5 pt project descriptions/highlights, and tighter spacing for longer content. Compact ATS places the headline/location beside the name, keeps job/education dates and locations inline with their titles, and displays GPA/education notes as bullets. ATS uses the same Arial/Liberation Sans font; no custom fonts are required. Both comprehensive public exports use 100% scale without a page-count target. Custom `--data` variants retain 94-103% auto-fit in the default layout; ATS stays at 100% unless you specify `--zoom`.
 
 See [Resume PDF layouts](docs/resume-layouts.md) for the complete settings table, TD/DoorDash layout results, and validation/reproduction guidance. Current results: TD default/ATS are two pages; DoorDash default is three pages and compact ATS is two pages, without ATS text cuts. The `applications/` directory holds local editable sources, notes, job postings, and generated PDFs; the entire directory is ignored by Git and is not included in the repository.
 

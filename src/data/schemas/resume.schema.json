@@ -51,6 +51,11 @@
         }
       }
     },
+    "research_projects": {
+      "type": "array",
+      "description": "Research projects presented separately from employment, using the same project fields and inline markup.",
+      "items": { "$ref": "#/$defs/project" }
+    },
     "education": {
       "type": "array",
       "items": {

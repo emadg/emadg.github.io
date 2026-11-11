@@ -29,7 +29,7 @@ All layouts use `Arial, 'Liberation Sans', sans-serif`. Default section headings
 
 ## Structure and spacing
 
-All exports use Letter paper with 0.45-inch top/bottom and 0.5-inch side margins. Default auto-fit can scale typography and spacing together from 94% to 103%; ATS stays at 100% unless `--zoom` is explicitly supplied.
+All exports use Letter paper with 0.45-inch top/bottom and 0.5-inch side margins. Both comprehensive public exports use 100% scale, with no page-count limit. Custom `--data` variants retain 94-103% auto-fit in the default layout; ATS stays at 100% unless you specify `--zoom`.
 
 Default retains contact icons, divider lines, serif section headings, inline emphasis, indented projects, stage labels in brackets, right-aligned dates, and separate location lines. Work Projects headings are uppercase.
 
@@ -51,6 +51,14 @@ Regular ATS job and education titles have dates and full locations on separate l
 | After publication | 7 | 5 | 3 |
 
 Styles live in [resume-default.css](../src/styles/resume-default.css) and [resume-ats.css](../src/styles/resume-ats.css); [resume.astro](../src/pages/resume.astro) selects the stylesheet and ATS-only markup. The [PDF renderer](../scripts/generate-pdf.mjs) selects layout and density explicitly, ignoring inherited layout/density variables. `--compact` requires `--ats`.
+
+## Comprehensive default resume
+
+The public `resume.json` preserves all 26 ready/optional project contributions from the compact master, plus additional infrastructure work. Permitted estimates retain their qualifications. It includes seven employment projects and a separate question-answering research project. Academic details include both degrees, GPAs, the thesis note, and all four publication entries. Keep unresolved claims in the master source and follow their usage controls when updating the public resume.
+
+Both public PDFs render the complete content at 100% scale without a page-count target. The first project can split when its combined height with the job header would otherwise create a large gap. The website also displays project highlights and the separate research project.
+
+Validation: both JSON schemas and the Astro build pass, and the master source remains unchanged. Both PDF layouts produce four pages; every page was visually reviewed. Two independent text extractors preserve all 209 display strings in each PDF, including all academic details and project highlights. Margin bounds, section order, and all four contact links also pass.
 
 ## Final TD and DoorDash results
 

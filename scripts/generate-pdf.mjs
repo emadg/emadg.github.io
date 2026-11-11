@@ -31,7 +31,7 @@ const DEFAULT_PORT = 4399;
 const MAX_WAIT_MS = 30_000;
 
 // ─── Auto-fit ──────────────────────────────────────────────────────────────
-// Before printing, the page is scaled very slightly (CSS zoom: fonts and
+// For custom --data variants, the page is scaled very slightly (CSS zoom: fonts and
 // spacing together) to minimize blank space at the bottom of every page but
 // the last. Disable with --no-fit, or pin a value with --zoom <n>.
 const FIT = {
@@ -123,7 +123,7 @@ Options:
   --ats              Use a plain, left-aligned layout for automated processing
   --compact          Use tighter ATS typography and spacing (requires --ats)
   --port <n>         Port for the temporary dev server (default: ${DEFAULT_PORT})
-  --no-fit           Disable auto-fit (already disabled in ATS mode)
+  --no-fit           Disable auto-fit for custom --data variants
   --zoom <n>         Use a fixed scale instead of auto-fit, e.g. 0.97
   -h, --help         Show this message
 
@@ -134,7 +134,8 @@ Environment:
   RESUME_DATA        Same as --data
 
 Default output: public/resume.pdf (public/resume-ats.pdf with --ats).
-Auto-fit is enabled for the default layout; ATS uses 100% unless --zoom is supplied.
+The comprehensive resume and ATS use 100% unless --zoom is supplied.
+Custom --data variants in the default layout enable auto-fit unless --no-fit is supplied.
 RESUME_LAYOUT=ats npm run dev previews ATS at /resume; this CLI selects layout by --ats.`);
       process.exit(0);
     }
@@ -255,7 +256,7 @@ RESUME_LAYOUT=ats npm run dev previews ATS at /resume; this CLI selects layout b
     mkdirSync(dirname(defaultOutput), { recursive: true });
     output = defaultOutput;
   }
-  return { output, data, port, fit: fit && !ats, zoom, layout: ats ? 'ats' : 'clean', compact };
+  return { output, data, port, fit: fit && !ats && !!data, zoom, layout: ats ? 'ats' : 'clean', compact };
 }
 
 /**
@@ -307,9 +308,13 @@ async function autoFit(page, fixedZoom, printHeightPx) {
     const measure = (zoom) => {
       root.style.zoom = String(zoom);
       for (const project of document.querySelectorAll('.project')) {
-        // Keeping a project taller than 30% of a page together can leave large
-        // gaps, particularly when a job header must stay with its first project.
-        project.classList.toggle('can-split', project.getBoundingClientRect().height > pageH * 0.3);
+        // The job header stays with its first project. Include its height when
+        // deciding whether that group needs to flow across page boundaries.
+        const preceding = project.previousElementSibling;
+        const jobHeaderHeight = preceding?.matches('.job-head')
+          ? preceding.getBoundingClientRect().height
+          : 0;
+        project.classList.toggle('can-split', project.getBoundingClientRect().height + jobHeaderHeight > pageH * 0.3);
       }
       return paginate();
     };

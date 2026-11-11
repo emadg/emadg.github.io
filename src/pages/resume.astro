@@ -1,5 +1,6 @@
 ---
-import { loadResume, renderInline, STAGE_LABEL, type Project } from '../lib/resume';
+import { loadResume, renderInline } from '../lib/resume';
+import PrintResumeProject from '../components/PrintResumeProject.astro';
 import defaultStyles from '../styles/resume-default.css?raw';
 import atsStyles from '../styles/resume-ats.css?raw';
 
@@ -10,7 +11,6 @@ const compact = ats && process.env.RESUME_DENSITY === 'compact';
 // Keep formatting decisions local to the PDF; the portfolio keeps its emphasis.
 const inline = (text: string | null | undefined) =>
 	renderInline(ats ? text?.replace(/\*\*(.+?)\*\*/g, '$1') : text);
-const stageLabel = (project: Project) => STAGE_LABEL[project.stage] ?? project.stage;
 ---
 
 <!doctype html>
@@ -106,24 +106,21 @@ const stageLabel = (project: Project) => STAGE_LABEL[project.stage] ?? project.s
 					<div class="entry-desc" set:html={inline(job.description)} />
 					{job.projects.length > 0 && <h4 class="projects-heading">Work Projects</h4>}
 				</div>
-				{job.projects.map((project: Project) => (
-					<div class="project">
-						<div class="project-header">
-							<h5 class="project-title">• {project.name}{ats ? <span class="inline-meta"> — {project.period} | {stageLabel(project)}</span> : <> <span class="stage">[{stageLabel(project).toUpperCase()}]</span></>}</h5>
-							{!ats && <span class="period">{project.period}</span>}
-						</div>
-						<div class="project-desc" set:html={inline(project.description)} />
-						{project.highlights?.length ? (
-							<ul class="project-highlights">
-								{project.highlights.map((h) => <li set:html={inline(h)} />)}
-							</ul>
-						) : null}
-						<div class="project-tech"><span class="label">Tech &amp; Skills:</span> {project.tech.join(', ')}</div>
-					</div>
+				{job.projects.map((project) => (
+					<PrintResumeProject project={project} ats={ats} />
 				))}
 			</div>
 		))}
 	</section>
+
+	{resumeData.research_projects?.length ? (
+		<section>
+			<h2>Research Projects</h2>
+			{resumeData.research_projects.map((project) => (
+				<PrintResumeProject project={project} ats={ats} />
+			))}
+		</section>
+	) : null}
 
 	<!-- Education -->
 	<section>

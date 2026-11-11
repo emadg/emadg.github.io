@@ -115,6 +115,11 @@ import { allProjects, allSkills, renderInline } from '../lib/resume';
 						<span class="font-mono text-accent/80 text-sm whitespace-nowrap">{project.period}</span>
 					</div>
 					<p class="text-text-muted text-base leading-relaxed mb-4" set:html={renderInline(project.description)} />
+					{project.highlights?.length ? (
+						<ul class="list-disc pl-5 space-y-2 text-text-secondary text-base leading-relaxed mb-4">
+							{project.highlights.map((highlight) => <li set:html={renderInline(highlight)} />)}
+						</ul>
+					) : null}
 					<div class="flex flex-wrap gap-1.5">
 						{project.tech.map((t) => (
 							<span class="px-2 py-0.5 text-sm rounded-md bg-accent-bg text-accent border border-accent/30">{t}</span>

@@ -1,0 +1,27 @@
+---
+import { renderInline, STAGE_LABEL, type Project } from '../lib/resume';
+
+interface Props {
+	project: Project;
+	ats: boolean;
+}
+
+const { project, ats } = Astro.props;
+const inline = (text: string) =>
+	renderInline(ats ? text.replace(/\*\*(.+?)\*\*/g, '$1') : text);
+const stage = STAGE_LABEL[project.stage] ?? project.stage;
+---
+
+<div class="project">
+	<div class="project-header">
+		<h5 class="project-title">• {project.name}{ats ? <span class="inline-meta"> — {project.period} | {stage}</span> : <> <span class="stage">[{stage.toUpperCase()}]</span></>}</h5>
+		{!ats && <span class="period">{project.period}</span>}
+	</div>
+	<div class="project-desc" set:html={inline(project.description)} />
+	{project.highlights?.length ? (
+		<ul class="project-highlights">
+			{project.highlights.map((highlight) => <li set:html={inline(highlight)} />)}
+		</ul>
+	) : null}
+	<div class="project-tech"><span class="label">Tech &amp; Skills:</span> {project.tech.join(', ')}</div>
+</div>
