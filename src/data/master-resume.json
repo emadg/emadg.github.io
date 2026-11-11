@@ -1,14 +1,36 @@
 {
   "$schema": "./schemas/master-resume.schema.json",
   "meta": {
-    "purpose": "Comprehensive evidence source for tailoring applications. Intentionally longer than an application resume. Key facts are referenceable claims; strong_points say how far a claim can be pushed for fit, weak_points say what makes it hard to defend. Never paste notes, weak points, or claim checks into an application.",
-    "last_updated": "2026-10-14",
-    "tailoring_rule": "Lead with three or four projects most relevant to a role and choose the strongest defensible bullets. Keep role title, dates, model stage, metrics, team contribution, and personally implemented work consistent across the resume and interview.",
-    "status_legend": {
-      "supported": "Established from Emad's own account; usable in applications at the chosen framing level.",
-      "needs-verification": "Plausible but unconfirmed (ownership, numbers, or scope). Do not use in an application until resolved.",
-      "retracted": "Contradicted by Emad's later clarification. Never use; kept so it is not reintroduced from older drafts."
-    }
+    "document_type": "compact_master_resume_source",
+    "format_version": "1.0",
+    "derived_from_master_revision": 2,
+    "updated": "2026-11-11",
+    "purpose": "Reusable factual source for tailoring senior ML engineering resumes. This is a curated source, not a finished application resume or a replacement for the full evidence archive.",
+    "source": {
+      "filename": "master-resume-enriched-v2.json",
+      "content_date": "2026-11-09",
+      "library_file_id": "libfile_fde3_f-b82180daa9448191ab5c74d40a72c18b_cf79a0dc71b88191a4cd876c1809f775",
+      "url": "https://chatgpt.com/library?file_id=libfile_fde3_f-b82180daa9448191ab5c74d40a72c18b_cf79a0dc71b88191a4cd876c1809f775&account_id=personal",
+      "sha256": "6a36796542b07343a2f5f5318e97c0d8dbef52372c9b18b40521ac6a27cef903"
+    },
+    "evidence_reference_rule": "evidence_refs identify unchanged key_facts[].id or evidence_enrichment.claims[].claim_id in the full v2 source. They are upstream references, not missing local records. The compact file contains the qualifications needed for ordinary tailoring; consult v2 for supporting documents or stronger claims.",
+    "use_legend": {
+      "ready": "Usable as written; preserve scope and stage.",
+      "optional": "Supported, but include only when relevant and space permits.",
+      "confirm_before_use": "Retained factual account with an unresolved relationship or measurement; omit by default until clarified."
+    },
+    "generation_rules": [
+      "Use only the supplied facts and supported skills. Match wording and order to the job description without inventing experience, tools, outcomes, ownership, or dates.",
+      "Choose a small, nonredundant set of bullets. Role-profile lists are ranked candidate pools, not instructions to include every bullet.",
+      "Preserve personal implementation versus team outcomes, research versus production, internal tools versus customer-facing features, and estimates versus measurements.",
+      "Use metric options only under their stated policy. A missing metric is preferable to an invented improvement.",
+      "Do not copy evidence IDs, usage labels, source URLs, caveats, unresolved questions, or internal project aliases into the application unless explicitly useful and approved.",
+      "Use the experience title selected by the user for resume presentation; confirm the official title separately for forms requiring the HR title.",
+      "Resolve required employment dates before submission. Do not infer current employment from a null end date.",
+      "Do not count overlapping projects as additional years of experience or combine separate phases into an uninterrupted leadership claim.",
+      "For resume presentation, use an explicit user-selected dates.resume_display when present. The user selected Jul 2021 - Present for Thomson Reuters on 2026-11-11; do not display an end date. Confirm factual dates separately for forms requiring employment verification."
+    ],
+    "suggested_generation_prompt": "Using this compact master resume JSON and the job description below, draft a tailored senior ML engineering resume. Select the closest tailoring profile; prioritize ready bullets, include optional bullets only where relevant, and follow all scope and metric controls. Preserve real titles, dates, contribution boundaries, and production stages. Do not invent skills or accomplishments. Identify required unresolved details separately before a submission-ready version. Job description: [paste here]."
   },
   "basics": {
     "name": "Emad Gohari",
@@ -23,719 +45,545 @@
     "email": "E.Gohari.B@gmail.com",
     "github": "github.com/emadg",
     "linkedin": "linkedin.com/in/emad-gohari",
-    "website": "EmadGohari.com"
+    "website": "EmadGohari.com",
+    "experience_summary": "Approximately eight years of professional ML/NLP engineering experience as of 2026.",
+    "positioning": "Senior individual contributor combining applied ML/NLP, LLM product engineering, reusable data and training pipelines, and evaluation workflows."
   },
-  "summaries": [
-    {
-      "id": "base",
-      "focus": "general ML engineering, NLP, and LLM systems (current resume.json summary)",
-      "text": "Senior machine learning engineer with **8 years of experience** building ML, NLP, and LLM systems from research to production. At Thomson Reuters Labs, shipped **production GenAI summarization and semantic search**, contributed agent configuration and evaluation tooling to a **commercially launched agentic AI product**, and built **model-retraining pipelines and PII-secure data infrastructure** for CLEAR entity resolution. Combines hands-on model development with reproducible experimentation and evaluation, working with researchers, domain experts, and product teams."
-    },
-    {
-      "id": "detailed",
-      "focus": "general, longer factual version",
-      "text": "Machine learning engineer with approximately eight years of experience developing NLP, classical and deep-learning models, and LLM applications. At Thomson Reuters Labs, worked across the ML lifecycle for CLEAR and Checkpoint: secure data and annotation infrastructure, repeatable model training and evaluation, semantic search, production report summarization, and agentic investigation workflows. Designs experiments with researchers and subject-matter experts, translates research code into reusable pipelines, and works with product engineers on delivery in sensitive-data environments."
-    }
-  ],
+  "summaries": {
+    "general_mle": "Senior Machine Learning Engineer with approximately eight years of experience in NLP, applied ML, and LLM systems. At Thomson Reuters Labs, built production report-summarization components, reusable entity-resolution data and retraining workflows, and configuration and evaluation tooling for investigative agents. Combines hands-on Python engineering with model experimentation, domain-expert evaluation, and collaboration across research and product teams.",
+    "genai_agentic": "Senior Machine Learning Engineer with approximately eight years in ML and NLP, including source-grounded business summaries, PydanticAI agent configuration, automated SME evaluation, and LLM-as-judge tooling. Built reusable extraction, verification, and evaluation components, working with researchers, domain experts, and product engineers to iterate on customer-facing AI capabilities.",
+    "ml_platform": "Senior Machine Learning Engineer with approximately eight years of experience translating ML research into reusable data, training, and evaluation workflows. Built entity-resolution processing pipelines, versioned annotation schemas, an isolated AWS research environment, and SageMaker retraining workflows with MLflow tracking; also implemented Snowflake processing and training proofs of concept.",
+    "nlp_search": "Senior Machine Learning Engineer with approximately eight years of experience spanning NLP, information retrieval, document classification, transformer fine-tuning, and LLM applications. Contributed search improvements for Checkpoint and production report summarization for CLEAR, with earlier work on T5 question generation, domain-specific embeddings, and LSTM-based language understanding."
+  },
   "experience": [
     {
       "id": "thomson-reuters",
       "company": "Thomson Reuters",
+      "team": "Thomson Reuters Labs",
       "location": "Toronto, Canada",
-      "period": "Jul 2021 - Present",
-      "period_note": "Emad chose \"Present\" for resumes (2026-10-09).",
-      "titles": [
+      "resume_title": "Senior Machine Learning Engineer II (Research)",
+      "official_title_candidate": "Senior Research Engineer II",
+      "official_title_status": "Believed to be the HR title in v2; confirm for background-check or employment-verification forms.",
+      "dates": {
+        "start": "2021-07",
+        "end": null,
+        "current_employment": null,
+        "status": "confirm_end_month_before_submission",
+        "legacy_display_in_v2": "Jul 2021 - Present",
+        "note": "V2 retained a previously selected Present label. Other conversation context records separation in September 2026; confirm the exact employment end month. Do not automatically output Present or silently substitute a date.",
+        "resume_display": "Jul 2021 - Present",
+        "resume_display_basis": "User explicitly requested Present for the resume on 2026-11-11, with no end date displayed. This is a presentation preference, not verification of current employment."
+      },
+      "role_context": "Applied ML engineering for CLEAR due diligence and investigation workflows and Checkpoint tax-research search, spanning research infrastructure, model workflows, production GenAI components, and evaluation tooling.",
+      "job_level_bullets": [
         {
-          "title": "Senior Machine Learning Engineer II (Research)",
-          "verified": true
-        },
-        {
-          "title": "Senior Research Engineer II (AI & ML)",
-          "verified": true
+          "id": "TR-SQL",
+          "text": "Used SQL/PostgreSQL for data selection and grouped analysis in entity-resolution training workflows, and name/address blocking to retrieve candidate entities for downstream matching and ranking.",
+          "use": "ready",
+          "evidence_basis": "user_confirmed",
+          "evidence_refs": [
+            "kf-er-postgresql-analysis",
+            "kf-er-sql-candidate-blocking"
+          ],
+          "tags": [
+            "sql",
+            "retrieval",
+            "entity_resolution",
+            "ml_data"
+          ]
         }
       ],
-      "notes": "Work done at TR Labs, Thomson Reuters' applied research division. Selected work spans multiple products and project phases. Dates are approximate where noted. Resume title format chosen by Emad: \"Senior Machine Learning Engineer II (Research)\"; Senior Research Engineer II is believed to be the official title.",
-      "role_bullets": [
-        "Used SQL/PostgreSQL extensively for data selection and grouped/category analysis in entity-resolution data and training workflows, and used name/address blocking queries against the person-authority database to retrieve candidate entities for downstream ML matching and ranking."
+      "job_level_scope_notes": [
+        "The SQL/blocking work is supported at job level; exact years and deployment stage are not pinned to the 2026 pipeline. Use of blocking strategies does not establish authorship of every strategy or ownership of the downstream model."
       ],
       "projects": [
         {
-          "id": "tr-er-retraining",
-          "name": "Entity Resolution Retraining & Snowflake Pipelines — CLEAR",
-          "product": "CLEAR",
-          "period": "2026",
-          "period_approximate": true,
-          "stage": "internal",
-          "stage_note": "Retraining workflow used by researchers for parallel experiments (Emad estimates ~40% faster experiment turnaround). Snowflake work is proof of concept. The XGBoost model was in early testing; no production-serving claim.",
-          "personal_scope": "Designed, proposed, implemented, and tested the SageMaker Pipelines retraining workflow; extended reusable processing components; implemented Snowflake processing and training proofs of concept and assessed migration gaps. Worked specifically on the Snowflake processing pipeline. Used SQL/PostgreSQL extensively for data selection and grouped/category analysis in entity-resolution data/training workflows; used SQL-based blocking for candidate discovery in the person-authority database (Emad, 2026-10-14).",
-          "team_context": "The team trained a new XGBoost entity-matching model to replace a long-running legacy model that was difficult to retrain and had accumulated rule-based workarounds. The team maintained a held-out set, used training and validation splits, addressed the gap between positive-heavy annotations and largely negative candidate pairs, and compared model versions with the legacy system using precision, recall, F1, and SME reviews. Emad recalled roughly eight to ten experimentation rounds and positive SME feedback.",
-          "notes": "Personal ownership of sampling, feature engineering, and evaluation, along with numerical model results, remains to be pinned down; these are team context, not individual achievement bullets. Worked with model researchers, a lead engineer, and CLEAR product engineering. SQL clarification 2026-10-14: Emad described extensive PostgreSQL querying/analysis for entity-resolution data and training workflows, plus candidate discovery called blocking. Roughly 10-15 SQL strategies used name, address, and combinations to aim for high candidate recall; searches narrowed a database of roughly 800M entities to hundreds or a few thousand candidates before ML matching/ranking. These are approximate corpus and candidate-set sizes, not a measured recall score, latency, query throughput, or evidence that Emad authored all strategies. Exact project years, internal pipeline spelling (spoken as nuclear), SQL optimization/indexing scope, and blocking deployment stage were not separately established; application wording places this at job level without assigning it to the dated 2026 pipeline.",
-          "bullets": [
-            "Designed, proposed, implemented, and tested an on-demand retraining workflow using SageMaker Pipelines, bringing researchers' feature-generation, model-training, and metric-calculation code into reusable processing steps.",
-            "Enabled researchers to run multiple training experiments in parallel and track experiments through MLflow, reducing manual orchestration and making hypothesis testing more reproducible.",
-            "Extended reusable components for SageMaker Python, Poetry-based, and PySpark processing jobs within a DAG-based pipeline repository.",
-            "Implemented proof-of-concept Snowflake data-processing and model-training pipelines and assessed compatibility and feature gaps for moving AWS research workflows to Snowflake.",
-            "Worked with model researchers, a lead engineer, and CLEAR product engineering to translate research needs into a retraining workflow for the developing entity-resolution system."
-          ],
-          "stack": [
-            "Python",
-            "AWS SageMaker Pipelines",
-            "PySpark",
-            "Spark",
-            "MLflow",
-            "Snowflake",
-            "XGBoost",
-            "Poetry",
-            "SQL",
-            "PostgreSQL"
-          ],
-          "stack_unconfirmed": [],
-          "key_facts": [
-            {
-              "id": "kf-er-sagemaker-retraining",
-              "claim": "Designed, proposed, implemented, and tested an on-demand model retraining workflow on SageMaker Pipelines that turned researchers' feature-generation, training, and metric code into reusable pipeline steps.",
-              "strong_points": [
-                "End-to-end personal ownership: design, proposal, implementation, and testing were all Emad's.",
-                "Covers high-demand MLOps keywords: SageMaker Pipelines, DAG orchestration, reusable components, retraining.",
-                "Classic research-to-production story that many ML engineering JDs ask for."
-              ],
-              "weak_points": [
-                "Actual adoption and before/after workflow are not documented yet.",
-                "Personal architectural tradeoffs still need to be written down for interviews.",
-                "The model it retrains was in early testing, so this is not a production-serving system."
-              ],
-              "status": "supported",
-              "skills": [
-                "MLOps",
-                "ML pipelines",
-                "AWS SageMaker Pipelines",
-                "Model retraining",
-                "Python"
-              ]
-            },
-            {
-              "id": "kf-er-parallel-experiments",
-              "claim": "Enabled researchers to run training experiments in parallel and track them in MLflow, reducing manual orchestration and making hypothesis testing reproducible.",
-              "strong_points": [
-                "Experiment tracking and reproducibility are common JD requirements.",
-                "Can be framed as speeding up the research team's iteration loop."
-              ],
-              "weak_points": [
-                "An estimate, not a measured baseline: be ready to explain it as researcher time per experiment round.",
-                "Usage frequency by researchers is not documented."
-              ],
-              "status": "supported",
-              "metric": {
-                "value": "Estimated ~40% faster experiment turnaround",
-                "basis": "Emad's estimate of researcher time saved per experiment round; approved 2026-10-09 for use phrased as \"an estimated ~40%\". No formal baseline.",
-                "verified": true
-              },
-              "skills": [
-                "MLflow",
-                "Experiment tracking",
-                "Reproducibility",
-                "Parallel training"
-              ]
-            },
-            {
-              "id": "kf-er-reusable-components",
-              "claim": "Extended reusable pipeline components for SageMaker Python, Poetry-based, and PySpark processing jobs in a DAG-based pipeline repository.",
-              "strong_points": [
-                "Shows platform thinking: building blocks others reuse, not one-off scripts.",
-                "Covers PySpark and packaging (Poetry) keywords."
-              ],
-              "weak_points": [
-                "Extended an existing repository rather than creating it.",
-                "Number of consumers of these components is unknown."
-              ],
-              "status": "supported",
-              "skills": [
-                "ML platform",
-                "PySpark",
-                "AWS SageMaker",
-                "Python packaging"
-              ]
-            },
-            {
-              "id": "kf-er-snowflake-poc",
-              "claim": "Implemented proof-of-concept Snowflake data-processing and model-training pipelines and assessed compatibility and feature gaps for moving AWS research workflows to Snowflake.",
-              "strong_points": [
-                "Snowflake is an in-demand keyword for data/ML platform roles.",
-                "Migration feasibility assessment shows architecture judgment, not just implementation.",
-                "Emad specifically built the Snowflake processing pipeline."
-              ],
-              "weak_points": [
-                "Proof of concept only; deployment status unconfirmed.",
-                "Pipeline inputs, outputs, and the exact individual design scope are not yet pinned down.",
-                "Which findings were accepted, rejected, or deferred is unknown."
-              ],
-              "status": "supported",
-              "skills": [
-                "Snowflake",
-                "Data pipelines",
-                "Cloud migration",
-                "Model training pipelines"
-              ]
-            },
-            {
-              "id": "kf-er-xgboost-model",
-              "claim": "Contributed to a new XGBoost entity-matching model replacing a hard-to-retrain legacy model with accumulated rule-based workarounds, evaluated against the legacy system on precision, recall, F1, and SME review over roughly eight to ten experimentation rounds.",
-              "strong_points": [
-                "Strong classical-ML story: model replacement, evaluation discipline, held-out set, SME validation.",
-                "Positive SME feedback was received."
-              ],
-              "weak_points": [
-                "This is team context; Emad's personal ownership of sampling, feature engineering, and evaluation is not established.",
-                "No numerical model results are available.",
-                "Model was in early testing; no production-serving or measured quality-gain claim."
-              ],
-              "status": "needs-verification",
-              "skills": [
-                "XGBoost",
-                "Entity resolution",
-                "Model evaluation",
-                "Precision/recall"
-              ]
-            },
-            {
-              "id": "kf-er-label-imbalance",
-              "claim": "Addressed the gap between positive-heavy annotations and largely negative candidate pairs with negative sampling and holdout discipline.",
-              "strong_points": [
-                "Shows practical understanding of class imbalance and evaluation leakage — a common interview topic."
-              ],
-              "weak_points": [
-                "Which decisions and code Emad personally owned is unclear; currently team context."
-              ],
-              "status": "needs-verification",
-              "skills": [
-                "Class imbalance",
-                "Negative sampling",
-                "Evaluation design"
-              ]
-            },
-            {
-              "id": "kf-er-cross-functional",
-              "claim": "Translated model researchers' needs into a retraining workflow, working with a lead engineer and CLEAR product engineering.",
-              "strong_points": [
-                "Cross-functional collaboration and research-to-engineering handoff are frequently requested."
-              ],
-              "weak_points": [
-                "Collaboration, not leadership; no people management implied."
-              ],
-              "status": "supported",
-              "skills": [
-                "Cross-functional collaboration",
-                "Research-to-production"
-              ]
-            },
-            {
-              "id": "kf-er-postgresql-analysis",
-              "claim": "Used SQL/PostgreSQL extensively to select, query, and analyze groups/categories of data in entity-resolution data and training workflows, using the PostgreSQL person-authority database. Confirmed by Emad on 2026-10-14.",
-              "strong_points": [
-                "Direct, concrete SQL experience tied to ML data and training work, rather than a database name in a skills list.",
-                "Supports SQL/PostgreSQL, data analysis, and ML pipeline keywords."
-              ],
-              "weak_points": [
-                "Specific SQL constructs, query-performance tuning, indexing, execution plans, and individual pipeline dates are not recorded.",
-                "This confirmation does not establish SQL use in the Snowflake PoCs."
-              ],
-              "status": "supported",
-              "skills": [
-                "SQL",
-                "PostgreSQL",
-                "Data analysis",
-                "ML data pipelines",
-                "Entity resolution"
-              ]
-            },
-            {
-              "id": "kf-er-sql-candidate-blocking",
-              "claim": "Used SQL-based candidate discovery, called blocking, in the PostgreSQL person-authority database for entity resolution. Name/address query strategies and combinations narrowed searches over roughly 800M entities to hundreds or a few thousand candidates for downstream ML matching and ranking, with candidate recall as a design priority. Emad described roughly 10-15 strategies (2026-10-14).",
-              "strong_points": [
-                "Concrete SQL retrieval work on a large entity database, connecting candidate generation to downstream ML matching/ranking.",
-                "Can describe approximate corpus-to-candidate-set reduction while explicitly preserving scale context and recall as a goal."
-              ],
-              "weak_points": [
-                "Use of the strategies is established; personal design or implementation of all 10-15 strategies is not.",
-                "No numerical recall score, before/after recall gain, query latency, throughput, or measured compute-cost saving was supplied.",
-                "Approximate corpus size and typical candidate-set size do not mean each query scanned every one of the 800M records.",
-                "Blocking dates and deployment stage are not separately established; use job-level wording until clarified.",
-                "Candidate blocking is distinct from owning the downstream matching/ranking model, sampling decisions, or model evaluation."
-              ],
-              "status": "supported",
-              "metric": {
-                "value": "Roughly 800M entities in the person-authority database; hundreds or a few thousand candidates per blocking search",
-                "basis": "Emad's factual account on 2026-10-14: candidate discovery uses SQL name/address/combinations to narrow the large person-authority database before ML-based matching/ranking. Approximate operational scale; no formal benchmark or recall measurement supplied.",
-                "verified": true
-              },
-              "skills": [
-                "SQL",
-                "PostgreSQL",
-                "Candidate generation",
-                "Entity resolution",
-                "Blocking",
-                "Information retrieval",
-                "Large-scale data"
-              ]
-            }
-          ]
-        },
-        {
           "id": "tr-investigate",
-          "name": "Agentic Investigation System — CLEAR Investigate",
-          "product": "CLEAR Investigate",
-          "period": "2025 - 2026",
-          "period_approximate": true,
-          "stage": "production",
-          "stage_note": "Product is commercially launched (team outcome). Resume uses contributor framing plus Emad's specific parts (config layer, LLM-as-judge migration). Decided 2026-10-09.",
-          "personal_scope": "After the team selected PydanticAI, implemented a central configuration file for agent system prompts, tool descriptions and availability, and agent/subagent connections. Migrated an existing LLM-as-judge evaluation capability into a more organized repository. Explored Claude prompt caching without completing an integration.",
-          "team_context": "Framework selection (PydanticAI) and the wider product architecture were team decisions. As definitions stabilized, the team began separating agents and tools into standalone components.",
-          "notes": "Design story: centralizing frequently changed prompts, tool metadata, and agent wiring reduced friction during prototype iteration. The setup was intended to explore single-agent and manager/subagent approaches for entity identification, report extraction, and web research; confirm which configurations were actually run. Separating stable definitions later is a concrete speed-of-experimentation versus maintainability tradeoff. Skill label clarification 2026-10-13: Agent Harness Engineering describes the established configuration/tool/agent-wiring implementation; do not infer ownership of the whole runtime, guardrails, tracing, or original evaluation-method design.",
-          "bullets": [
-            "After the team selected PydanticAI, implemented a central configuration file for agent system prompts, tool descriptions and availability, and agent/subagent connections, allowing experimenters to change investigation setups without editing definitions scattered across multiple files.",
-            "Migrated an existing LLM-as-judge evaluation capability into a more organized repository to support reuse and prepare it for possible CI/CD integration."
-          ],
+          "name": "CLEAR investigative-agent initiative",
+          "period": "2025-2026; factory and SME evaluation documented in Q3-Q4 2025",
+          "stage": "Implemented experimentation and internal evaluation workflows; commercial product launch is a wider team outcome.",
+          "customer_or_team_need": "Help investigators assemble relevant records, relationships, and web evidence; make agent experimentation and expert review repeatable.",
           "stack": [
             "Python",
             "PydanticAI",
+            "YAML",
             "Claude",
+            "annotation-platform API integration",
             "LLM-as-judge evaluation"
           ],
-          "stack_unconfirmed": [
-            "Other LLMs and AWS components used personally in this project",
-            "OpenAI GPT-4"
-          ],
-          "key_facts": [
+          "bullets": [
             {
-              "id": "kf-inv-central-config",
-              "claim": "Implemented a central configuration layer for agent system prompts, tool descriptions and availability, and agent/subagent wiring, letting experimenters change investigation setups without editing scattered definitions.",
-              "strong_points": [
-                "Concrete design decision that sped up agent prototyping on a product that later launched commercially.",
-                "Covers Agentic AI, multi-agent orchestration, PydanticAI, and prompt management keywords.",
-                "Comes with a good tradeoff story: speed of experimentation versus maintainability."
+              "id": "INV-EVAL",
+              "text": "Automated SME evaluation preparation and task creation on an existing annotation platform, including parallel agent runs and trace-to-HTML conversion, helping keep seven evaluation rounds on schedule.",
+              "use": "ready",
+              "evidence_basis": "peer_corroborated",
+              "evidence_refs": [
+                "nova-sme-automation",
+                "nova-seven-rounds"
               ],
-              "weak_points": [
-                "PydanticAI selection and overall architecture were team decisions.",
-                "The team later split stable definitions into standalone components, partly superseding the central config.",
-                "Which agent configurations were actually run is unconfirmed."
-              ],
-              "status": "supported",
-              "skills": [
-                "Agentic AI",
-                "PydanticAI",
-                "Multi-agent systems",
-                "Prompt engineering",
-                "LLM orchestration",
-                "Agent harness engineering (configuration, tools, agent wiring)"
+              "tags": [
+                "genai",
+                "evaluation",
+                "automation",
+                "delivery"
               ]
             },
             {
-              "id": "kf-inv-llm-judge-migration",
-              "claim": "Migrated an existing LLM-as-judge evaluation capability into an organized, reusable repository prepared for CI/CD integration.",
-              "strong_points": [
-                "LLM evaluation is a high-value keyword for GenAI roles.",
-                "Shows engineering hygiene around evaluation tooling."
+              "id": "INV-FACTORY",
+              "text": "Designed and implemented the initial YAML-configurable PydanticAI agent factory, centralizing prompts, tool descriptions and availability, and agent wiring to support repeatable experimentation.",
+              "use": "ready",
+              "evidence_basis": "user_confirmed_and_self_review_with_peer_corroboration",
+              "evidence_refs": [
+                "kf-inv-central-config",
+                "nova-agent-factory"
               ],
-              "weak_points": [
-                "Migration of existing judge code, not original design of the evaluation method.",
-                "CI/CD integration was a goal; not confirmed as done."
-              ],
-              "status": "supported",
-              "skills": [
-                "LLM evaluation",
-                "LLM-as-judge",
-                "CI/CD readiness"
+              "tags": [
+                "agentic_ai",
+                "python",
+                "configuration",
+                "experimentation"
               ]
             },
             {
-              "id": "kf-inv-agent-topologies",
-              "claim": "Configuration supported exploring single-agent and manager/subagent approaches for entity identification, report extraction, and web research.",
-              "strong_points": [
-                "Multi-agent topology comparison is a strong agentic-systems talking point."
+              "id": "INV-JUDGE",
+              "text": "Migrated existing LLM-as-judge evaluation code into an organized repository to support reuse and prepare for future CI/CD integration.",
+              "use": "optional",
+              "evidence_basis": "user_confirmed",
+              "evidence_refs": [
+                "kf-inv-llm-judge-migration"
               ],
-              "weak_points": [
-                "Which configurations were actually run, and any comparison results, are unconfirmed."
-              ],
-              "status": "needs-verification",
-              "skills": [
-                "Multi-agent systems",
-                "Agent architecture"
+              "tags": [
+                "llm_evaluation",
+                "reusable_components"
               ]
             },
             {
-              "id": "kf-inv-product-launch",
-              "claim": "Contributed to CLEAR Investigate, Thomson Reuters' commercially launched agentic AI investigation product.",
-              "strong_points": [
-                "Association with a commercially launched agentic AI product is a strong signal for GenAI roles."
+              "id": "INV-ENABLE",
+              "text": "Enabled a colleague to operate the evaluation workflow independently and coordinated with the evaluation team to resolve setup and execution issues.",
+              "use": "optional",
+              "evidence_basis": "peer_corroborated",
+              "evidence_refs": [
+                "nova-enabling-others"
               ],
-              "weak_points": [
-                "The launch is a team outcome; describe Emad's own parts (config layer, evaluation migration) alongside it.",
-                "\"First agentic AI product\" from older drafts is unverified; do not use."
-              ],
-              "status": "supported",
-              "skills": [
-                "Agentic AI",
-                "Production GenAI"
+              "tags": [
+                "technical_enablement",
+                "collaboration",
+                "evaluation"
               ]
             },
             {
-              "id": "kf-inv-prompt-caching",
-              "claim": "Implemented LLM caching that reduced API cost by ~25–30%.",
-              "strong_points": [
-                "Only usable as: explored Claude prompt caching as research (no shipped feature, no savings)."
+              "id": "INV-DISCOVERY",
+              "text": "Helped gather law-enforcement and government investigation scenarios, demonstrate an early agent prototype, and collect customer feedback with product colleagues.",
+              "use": "optional",
+              "evidence_basis": "user_recollection",
+              "evidence_refs": [
+                "v2-recall-inv-early-hackathon",
+                "v2-recall-inv-customer-discovery"
               ],
-              "weak_points": [
-                "Emad's caching integration was not finished; this claim from older resume JSONs is contradicted by his clarification.",
-                "No cost-savings measurement exists."
-              ],
-              "status": "retracted",
-              "skills": [
-                "Prompt caching"
+              "tags": [
+                "customer_discovery",
+                "prototyping",
+                "product_collaboration"
               ]
             }
+          ],
+          "scope_notes": [
+            "Contemporaneous records name NOVA / CLEAR Guided Research; the user associates this work with CLEAR Investigate. Exact public-name and release-phase mapping remains unresolved. The neutral project name above is the default.",
+            "The team selected PydanticAI and the broader architecture. Personal ownership covers the initial factory and evaluation workflow, not the entire agent runtime or annotation platform.",
+            "Judge-code migration is distinct from original evaluation-method design; CI/CD integration was a goal, not a confirmed delivery. Specific multi-agent topology comparisons remain unconfirmed."
+          ],
+          "aliases": [
+            "NOVA",
+            "CLEAR Guided Research",
+            "CLEAR Investigate (mapping to confirm)"
           ]
         },
         {
           "id": "tr-business-ai",
-          "name": "CLEAR Business AI — GenAI Report Summarization",
-          "product": "CLEAR Business",
-          "period": "2024",
-          "period_approximate": false,
-          "stage": "production",
-          "stage_note": "Entered production.",
-          "personal_scope": "Built the LLM summarization workflow; implemented selective XML extraction and targeted LLM calls; implemented extraction-logic and prompt revisions after SME feedback; integrated Bing Search with an LLM verification step; linked summary claims to report source locations. Compared GPT-4 and Claude Sonnet outputs on quality, latency, and cost to inform model selection.",
-          "team_context": "A product manager supplied sample target summaries for approximately 10–15 companies of different sizes and types. A project researcher led much of the prompt definition for ambiguous free-text extraction; Emad supplied input.",
-          "notes": "This was a small set of targeted LLM calls, not a chatbot. Used explicit instructions and examples in prompts when information was embedded in report text rather than structured XML fields. Specific evaluation scores and an individual SME comment are not currently recalled; do not invent one. Presentation clarification 2026-10-13: focused context is a design purpose, not a measured quality gain. The hosted-model comparison informs selection; no winner or numerical benefit is established.",
-          "bullets": [
-            "Built an LLM summarization workflow for structured business-entity reports that entered production.",
-            "Implemented selective XML extraction for specific fields and report sections, supplying relevant context to targeted LLM calls that generated components such as business overview, key personnel, adverse media/records, liens and lawsuits.",
-            "Iterated on extraction logic and system prompts after SME annotation rounds, addressing feedback on individual summary sections against product requirements. Used explicit instructions and examples in prompts when needed information was embedded in report text rather than easily extracted from structured XML fields.",
-            "Integrated Bing Search with an LLM verification step to reduce false matches between people or businesses sharing names; linked summary claims to report source locations.",
-            "Context engineering: designed selective XML extraction to feed each targeted LLM call only the relevant report fields and sections, covering business overview, key personnel, adverse media, liens, and lawsuits. Kept context focused to limit long-context degradation without truncating reports.",
-            "Tool use and verification: integrated Bing Search with an LLM verification step to reduce false matches between same-named people and businesses. Linked summary claims to their source locations in the report.",
-            "Evaluation-driven iteration: refined extraction logic and system prompts across SME annotation rounds, using product-manager exemplar summaries for 10-15 companies. Translated section-level feedback into extraction and prompt changes, including examples for facts embedded in free text.",
-            "Quality, latency, and cost: compared summary outputs from GPT-4 and Claude Sonnet on quality, latency, and cost to inform model selection."
-          ],
+          "name": "CLEAR Business AI - GenAI Business Report Summarization",
+          "period": "2024-2025",
+          "stage": "Customer-facing production capability; development in 2024, delivery/handover milestones and later integration support in 2025.",
+          "customer_or_team_need": "Help due-diligence analysts turn extensive business records into concise summaries they can inspect against supporting evidence.",
           "stack": [
             "Python",
             "XML processing",
             "GPT-4",
             "Claude Sonnet",
             "Bing Search API",
-            "Prompt design"
+            "prompt and context engineering"
           ],
-          "stack_unconfirmed": [],
-          "key_facts": [
+          "bullets": [
             {
-              "id": "kf-bai-production",
-              "claim": "Built an LLM summarization workflow for structured business-entity reports that went live in production for CLEAR customers.",
-              "strong_points": [
-                "Production deployment used by real customers — the strongest stage label.",
-                "End-to-end GenAI delivery: extraction, prompting, verification, citations, SME evaluation."
+              "id": "BAI-EXTRACT",
+              "text": "Built reusable XML and adverse-record extraction for CLEAR business-report summarization in production, supplying focused context to targeted LLM calls and integrating components into the report-generation pipeline.",
+              "use": "ready",
+              "evidence_basis": "user_confirmed_and_peer_corroborated",
+              "evidence_refs": [
+                "kf-bai-production",
+                "kf-bai-selective-xml",
+                "peer24-reusable-xml-framework",
+                "peer24-adverse-record-extraction",
+                "peer24-report-code-integration-reviews"
               ],
-              "weak_points": [
-                "Volume basis not recorded; be ready to say where the number comes from.",
-                "No before/after quality metric or evaluation rubric is available."
-              ],
-              "status": "supported",
-              "metric": {
-                "value": "Hundreds of reports per day",
-                "basis": "Confirmed by Emad on 2026-10-09 as defensible; measurement method not recorded.",
-                "verified": true
-              },
-              "skills": [
-                "LLM applications",
-                "Production GenAI",
-                "Summarization",
-                "GPT-4",
-                "Claude"
+              "tags": [
+                "production_genai",
+                "information_extraction",
+                "context_engineering"
               ]
             },
             {
-              "id": "kf-bai-selective-xml",
-              "claim": "Designed selective XML extraction that fed only the relevant fields and report sections into targeted per-section LLM calls (business overview, key personnel, adverse media/records, liens and lawsuits).",
-              "strong_points": [
-                "Shows context engineering: precise context per call for accuracy and cost control.",
-                "Maps to \"structured data + LLM\" and \"information extraction\" JD language.",
-                "Design rationale (from the older long resume draft): feeding only the relevant XML sections per prompt avoids long-context degradation without truncating reports."
+              "id": "BAI-VERIFY",
+              "text": "Integrated Bing Search with an LLM verification step to distinguish similarly named people and businesses, and linked generated summary claims to source locations in the report.",
+              "use": "ready",
+              "evidence_basis": "user_confirmed",
+              "evidence_refs": [
+                "kf-bai-name-verification"
               ],
-              "weak_points": [
-                "A small set of targeted calls, not a chatbot or a retrieval (RAG) system — do not reframe as RAG.",
-                "Cost or latency savings were not measured."
-              ],
-              "status": "supported",
-              "skills": [
-                "Context engineering",
-                "Information extraction",
-                "XML processing",
-                "Prompt engineering"
+              "tags": [
+                "grounding",
+                "verification",
+                "tool_integration",
+                "citations"
               ]
             },
             {
-              "id": "kf-bai-sme-iteration",
-              "claim": "Iterated extraction logic and system prompts across SME annotation rounds, starting from product-manager exemplar summaries for 10–15 companies of varied size and type.",
-              "strong_points": [
-                "Human-in-the-loop evaluation and requirement-driven iteration are valued in GenAI roles.",
-                "Concrete exemplar-driven development process to describe."
+              "id": "BAI-ITERATE",
+              "text": "Refined extraction logic and system prompts through SME annotation rounds and product feedback, translating section-level requirements and exemplar summaries into implementation changes.",
+              "use": "ready",
+              "evidence_basis": "user_confirmed_and_peer_corroborated",
+              "evidence_refs": [
+                "kf-bai-sme-iteration",
+                "peer24-product-partner-feedback"
               ],
-              "weak_points": [
-                "The project researcher led much of the prompt definition for ambiguous free-text extraction.",
-                "No evaluation scores or specific SME failure example are recalled."
-              ],
-              "status": "supported",
-              "skills": [
-                "LLM evaluation",
-                "Human-in-the-loop",
-                "Prompt iteration"
+              "tags": [
+                "llm_evaluation",
+                "iteration",
+                "product_collaboration"
               ]
             },
             {
-              "id": "kf-bai-name-verification",
-              "claim": "Integrated Bing Search with an LLM verification step to reduce false matches between people or businesses sharing names, and linked summary claims to report source locations.",
-              "strong_points": [
-                "Grounding and citation linking map directly to \"trustworthy / hallucination-reduction\" language.",
-                "Tool-use pattern (search + LLM verifier) transfers to agentic roles."
+              "id": "BAI-MODELS",
+              "text": "Compared GPT-4 and Claude Sonnet summary outputs using quality review, latency, and cost considerations to inform model selection.",
+              "use": "optional",
+              "evidence_basis": "user_confirmed",
+              "evidence_refs": [
+                "kf-bai-model-comparison"
               ],
-              "weak_points": [
-                "False-match reduction was not quantified."
-              ],
-              "status": "supported",
-              "skills": [
-                "Grounding",
-                "Citations",
-                "Bing Search API",
-                "LLM verification"
+              "tags": [
+                "model_selection",
+                "evaluation",
+                "tradeoffs"
               ]
             },
             {
-              "id": "kf-bai-model-comparison",
-              "claim": "Ran the summarization sections on both GPT-4 and Claude Sonnet and compared outputs (SME review or side-by-side) together with latency and cost to inform which model was used.",
-              "strong_points": [
-                "Direct evidence of quality/latency/cost trade-off judgment in model selection.",
-                "Confirmed by Emad on 2026-10-09 (DoorDash tailoring)."
+              "id": "BAI-HARDEN",
+              "text": "Contributed to production hardening through a Python 3.11 upgrade, automated checks, security-finding remediation, and model-registry registration; partnered with an engineer on CI/CD work.",
+              "use": "optional",
+              "evidence_basis": "employee_self_review",
+              "evidence_refs": [
+                "business-production-hardening"
               ],
-              "weak_points": [
-                "Which model won, the exact criteria, and any numbers are not recorded; do not state a winner or savings.",
-                "Comparison of hosted LLMs, not open-weights or SLM deployment."
+              "tags": [
+                "production_engineering",
+                "testing",
+                "security",
+                "collaboration"
+              ]
+            },
+            {
+              "id": "BAI-INTEGRATE",
+              "text": "Supported Product Engineering integration and testing of the Grounding with Bing Search API replacement, coordinating configuration requirements and checking tests for production continuity.",
+              "use": "optional",
+              "evidence_basis": "employee_self_review",
+              "evidence_refs": [
+                "business-grounding-api"
               ],
-              "status": "supported",
-              "skills": [
-                "Model selection",
-                "Quality/latency/cost trade-offs",
-                "GPT-4",
-                "Claude"
+              "tags": [
+                "api_integration",
+                "maintenance",
+                "cross_team_delivery"
               ]
             }
+          ],
+          "scope_notes": [
+            "Focused report-section extraction and targeted generation are established; do not rebrand the system as a vector RAG implementation or chatbot.",
+            "A researcher led much of the ambiguous-text prompt definition; another engineer led the primary Product Engineering handover. Personal extraction, verification, prompt revisions, and later support remain distinct.",
+            "No measured accuracy, hallucination, false-match, latency, or cost improvement is established. The chosen model and exact comparison results are not recorded.",
+            "Risk Analysis Summary (RAS) is a related public/product name; do not expand this work to every business/person risk feature. The 2024-2025 period captures documented involvement, not an exact launch date."
+          ],
+          "aliases": [
+            "CLEAR GenAI Business Summary",
+            "CLEAR Business Reports AI",
+            "Risk Analysis Summary (related scope)"
+          ]
+        },
+        {
+          "id": "tr-er-retraining",
+          "name": "CLEAR entity-resolution training and evaluation workflows",
+          "period": "2026",
+          "stage": "Internal workflow and component delivery; Snowflake processing/training proofs of concept and later documented components. Production serving or a complete migration is not established.",
+          "customer_or_team_need": "Replace manually orchestrated research steps with repeatable training and evaluation workflows for entity-resolution experimentation.",
+          "stack": [
+            "Python",
+            "AWS SageMaker Pipelines",
+            "PySpark",
+            "MLflow",
+            "Snowflake",
+            "Poetry"
+          ],
+          "bullets": [
+            {
+              "id": "RET-PIPELINE",
+              "text": "Designed, proposed, implemented, and tested an on-demand SageMaker retraining workflow, turning researchers' feature-generation, training, and metric-calculation code into reusable pipeline steps.",
+              "use": "ready",
+              "evidence_basis": "user_confirmed",
+              "evidence_refs": [
+                "kf-er-sagemaker-retraining"
+              ],
+              "tags": [
+                "ml_platform",
+                "training_pipelines",
+                "sagemaker",
+                "technical_ownership"
+              ]
+            },
+            {
+              "id": "RET-EXPERIMENTS",
+              "text": "Enabled parallel training experiments with MLflow tracking, reducing manual orchestration and supporting reproducible hypothesis testing.",
+              "use": "ready",
+              "evidence_basis": "user_confirmed",
+              "evidence_refs": [
+                "kf-er-parallel-experiments"
+              ],
+              "tags": [
+                "experimentation",
+                "mlflow",
+                "reproducibility"
+              ]
+            },
+            {
+              "id": "RET-COMPONENTS",
+              "text": "Extended reusable Python, Poetry-based, and PySpark processing components in an existing SageMaker DAG pipeline repository.",
+              "use": "optional",
+              "evidence_basis": "user_confirmed",
+              "evidence_refs": [
+                "kf-er-reusable-components"
+              ],
+              "tags": [
+                "reusable_components",
+                "pyspark",
+                "ml_platform"
+              ]
+            },
+            {
+              "id": "RET-SNOWFLAKE",
+              "text": "Implemented Snowflake processing and training proofs of concept, assessed compatibility gaps for AWS research workflows, and independently built out training-pipeline components.",
+              "use": "ready",
+              "evidence_basis": "user_confirmed_and_peer_corroborated",
+              "evidence_refs": [
+                "kf-er-snowflake-poc",
+                "er-snowflake-peer-ownership"
+              ],
+              "tags": [
+                "snowflake",
+                "migration_assessment",
+                "training_pipelines"
+              ]
+            },
+            {
+              "id": "RET-EVAL",
+              "text": "Delivered an initial matcher-evaluation component and made training optional so the workflow could evaluate an existing model without retraining.",
+              "use": "ready",
+              "evidence_basis": "dated_manager_delivery_records",
+              "evidence_refs": [
+                "er-matcher-evaluation-v1",
+                "er-evaluation-only-runs"
+              ],
+              "tags": [
+                "model_evaluation",
+                "workflow_design",
+                "delivery"
+              ]
+            }
+          ],
+          "scope_notes": [
+            "Keep the SageMaker workflow and Snowflake phase distinct; their exact runtime and execution relationship remains unresolved.",
+            "The team worked on an XGBoost matcher, sampling/imbalance, held-out evaluation, and legacy comparisons. Personal ownership of model design, feature engineering, sampling, and evaluation methodology is not established.",
+            "No production model-serving, completed cloud migration, measured model-quality gain, or compute-cost saving is established."
           ]
         },
         {
           "id": "tr-er-infrastructure",
-          "name": "Entity Resolution Data Infrastructure — CLEAR KYC/AML",
-          "product": "CLEAR",
-          "period": "2022 - 2024",
-          "period_approximate": true,
-          "stage": "internal",
-          "stage_note": "Internal research infrastructure used for experimentation on sensitive entity data.",
-          "personal_scope": "Designed the PII-isolated research environment; defined the versioned annotation schema; built Spark and Python merge workflows; automated a manual workflow with SageMaker Pipelines.",
-          "team_context": "",
-          "notes": "Confirm project-specific use of each stack item.",
-          "bullets": [
-            "Designed a PII-isolated AWS research environment with SageMaker Studio, CloudFormation, and researcher-specific profiles to support experimentation on sensitive entity data.",
-            "Defined a versioned JSON schema to reconcile two structurally incompatible annotation sources; built Spark and Python workflows to ingest, normalize, merge, and surface conflicting records.",
-            "Automated a previously manual data workflow with SageMaker Pipelines to make runs repeatable and scheduled."
-          ],
+          "name": "NuCLEAR - entity-resolution data and research infrastructure",
+          "period": "2022-2024",
+          "stage": "Internal research infrastructure and processing pipelines used for model development.",
+          "customer_or_team_need": "Make sensitive entity data and incompatible annotations usable and repeatable for researchers developing entity-resolution models.",
           "stack": [
             "Python",
-            "Spark",
-            "PySpark",
-            "AWS SageMaker",
-            "CloudFormation"
+            "Spark/PySpark",
+            "AWS SageMaker Studio",
+            "AWS SageMaker Pipelines",
+            "CloudFormation",
+            "pandas",
+            "JSON schema design"
           ],
-          "stack_unconfirmed": [
-            "S3",
-            "EMR",
-            "OpenSearch",
-            "RDS",
-            "scikit-learn"
+          "bullets": [
+            {
+              "id": "INF-SCHEMA",
+              "text": "Defined a versioned JSON schema reconciling two structurally incompatible annotation sources and built Spark/Python workflows to ingest, normalize, merge, and surface conflicting records.",
+              "use": "ready",
+              "evidence_basis": "user_confirmed_and_peer_corroborated",
+              "evidence_refs": [
+                "kf-infra-annotation-schema",
+                "peer23-orphan-schema-collaboration"
+              ],
+              "tags": [
+                "data_quality",
+                "schema_design",
+                "spark",
+                "ml_data"
+              ]
+            },
+            {
+              "id": "INF-OWNERSHIP",
+              "text": "Led NuCLEAR gold-data preparation and converted research scripts and notebooks into reusable processing modules for entity-resolution experimentation.",
+              "use": "ready",
+              "evidence_basis": "peer_corroborated",
+              "evidence_refs": [
+                "peer23-gold-data-workstream-lead",
+                "peer23-most-processing-pipeline",
+                "peer24-modularizing-research-code"
+              ],
+              "tags": [
+                "technical_leadership",
+                "research_engineering",
+                "reusable_components"
+              ]
+            },
+            {
+              "id": "INF-SECURE",
+              "text": "Designed a PII-isolated AWS research environment using SageMaker Studio, CloudFormation, and researcher-specific profiles for experimentation with sensitive entity data.",
+              "use": "ready",
+              "evidence_basis": "user_confirmed",
+              "evidence_refs": [
+                "kf-infra-pii-environment"
+              ],
+              "tags": [
+                "aws",
+                "infrastructure_as_code",
+                "sensitive_data"
+              ]
+            },
+            {
+              "id": "INF-AUTOMATE",
+              "text": "Automated a previously manual data workflow with SageMaker Pipelines, making processing repeatable and scheduled.",
+              "use": "ready",
+              "evidence_basis": "user_confirmed",
+              "evidence_refs": [
+                "kf-infra-pipeline-automation"
+              ],
+              "tags": [
+                "workflow_automation",
+                "sagemaker",
+                "reproducibility"
+              ]
+            },
+            {
+              "id": "INF-REQUIREMENTS",
+              "text": "Led requirements finalization and documentation for a name-normalization library, helped structure its implementation, and advised technical direction with research colleagues.",
+              "use": "optional",
+              "evidence_basis": "peer_corroborated",
+              "evidence_refs": [
+                "peer22-name-normalization-library"
+              ],
+              "tags": [
+                "requirements",
+                "technical_leadership",
+                "collaboration"
+              ]
+            }
           ],
-          "key_facts": [
+          "scope_notes": [
+            "Leadership is bounded to data preparation, modularization, requirements, and related interfaces; do not claim sole leadership of the entire NuCLEAR program.",
+            "Large entity/document figures describe the wider system; the personally processed annotation count and throughput are not verified.",
+            "The 2026 retraining phase is separately dated. Do not describe one continuous personally led 2022-2026 initiative without further evidence."
+          ],
+          "additional_supported_work": [
             {
-              "id": "kf-infra-pii-environment",
-              "claim": "Designed a PII-isolated AWS research environment with SageMaker Studio, CloudFormation, and researcher-specific profiles for experimentation on sensitive entity data.",
-              "strong_points": [
-                "Security and compliance in a regulated (KYC/AML) domain is a differentiator.",
-                "Infrastructure-as-code keyword coverage (CloudFormation)."
+              "text": "Helped stand up OpenSearch, contributed AWS/repository setup and API design, and debugged Spark issues with researchers.",
+              "evidence_refs": [
+                "peer22-cloud-repository-opensearch-api",
+                "peer22-spark-aws-research-support"
               ],
-              "weak_points": [
-                "Number of researchers using it and duration of use are not documented."
-              ],
-              "status": "supported",
-              "skills": [
-                "PII handling",
-                "AWS SageMaker Studio",
-                "CloudFormation",
-                "Infrastructure as code",
-                "Data security"
-              ]
-            },
-            {
-              "id": "kf-infra-annotation-schema",
-              "claim": "Defined a versioned JSON schema reconciling two structurally incompatible annotation sources, with Spark and Python workflows to ingest, normalize, merge, and surface conflicting records.",
-              "strong_points": [
-                "Data quality and label management are core to ML engineering and often under-represented on resumes.",
-                "Spark keyword coverage."
-              ],
-              "weak_points": [
-                "Annotation scale (\"hundreds of thousands of labeled records\") from older drafts is not verified."
-              ],
-              "status": "supported",
-              "metric": {
-                "value": "Hundreds of thousands of labeled records",
-                "basis": "From older resume drafts; annotation scale not verified.",
-                "verified": false
-              },
-              "skills": [
-                "Data engineering",
-                "Spark",
-                "Annotation data",
-                "Schema design",
-                "Data quality"
-              ]
-            },
-            {
-              "id": "kf-infra-pipeline-automation",
-              "claim": "Automated a previously manual data workflow with SageMaker Pipelines so runs became repeatable and scheduled.",
-              "strong_points": [
-                "Clear before/after: ad hoc manual runs to reproducible scheduled pipeline."
-              ],
-              "weak_points": [
-                "Time or error reduction was not measured."
-              ],
-              "status": "supported",
-              "skills": [
-                "MLOps",
-                "AWS SageMaker Pipelines",
-                "Workflow automation"
-              ]
-            },
-            {
-              "id": "kf-infra-system-scale",
-              "claim": "The entity resolution system the infrastructure served spans ~800M entities and billions of documents with a 700 idents/second target.",
-              "strong_points": [
-                "Large-scale context makes the infrastructure work concrete.",
-                "Confirmed by Emad (2026-10-09) for use as system context."
-              ],
-              "weak_points": [
-                "System-level figures, not the throughput of Emad's own pipelines: always frame as the system's scale."
-              ],
-              "status": "supported",
-              "skills": [
-                "Large-scale data"
-              ]
+              "limit": "Assistance and scoped contributions; no production administration or independently measured performance improvement."
             }
           ]
         },
         {
           "id": "tr-checkpoint-search",
-          "name": "Semantic Search Improvement — Checkpoint Tax Research",
-          "product": "Checkpoint",
+          "name": "Checkpoint - General Document Promotion (GDP)",
           "period": "2021",
-          "period_approximate": true,
-          "stage": "production",
-          "stage_note": "Shipped.",
-          "personal_scope": "Designed and shipped the sentence-embedding query-intent classifier; worked with SMEs and customer feedback to identify the retrieval gap; integrated within search latency constraints. Also used clustering algorithms in this sentence-embedding/re-ranking project (confirmed 2026-10-13).",
-          "team_context": "",
-          "notes": "Confirm individual component use for the stack. Clustering use confirmed 2026-10-13; algorithm names, component stage, and clustering-specific outcomes remain unspecified. Emad requested a standalone skill rather than expanding the public project narrative.",
-          "bullets": [
-            "Designed and shipped a sentence-embedding query-intent classifier that distinguished broad conceptual queries from specific tax lookups and promoted higher-level documents for users unfamiliar with specialist terminology.",
-            "Worked with SMEs and customer feedback to identify the retrieval gap and integrate the change within search latency constraints."
-          ],
+          "stage": "Offline components delivered to Product Engineering by October 2021; broader feature production is supported by the user account and historical resumes.",
+          "customer_or_team_need": "Improve access to appropriate conceptual tax-research content for general queries and users unfamiliar with specialist terminology.",
           "stack": [
             "Python",
-            "Sentence embeddings",
-            "Clustering models"
+            "document classification",
+            "rules/heuristics",
+            "sentence embeddings",
+            "clustering experiments"
           ],
-          "stack_unconfirmed": [
-            "NLTK",
-            "Elasticsearch",
-            "AWS",
-            "Java"
-          ],
-          "key_facts": [
+          "bullets": [
             {
-              "id": "kf-cp-intent-classifier",
-              "claim": "Designed and shipped a sentence-embedding query-intent classifier that separated broad conceptual queries from specific tax lookups and promoted higher-level documents for non-specialist users.",
-              "strong_points": [
-                "Shipped to production on a commercial search product.",
-                "Covers semantic search, embeddings, and information retrieval keywords."
+              "id": "CP-DOCUMENTS",
+              "text": "Led development of a rules-based General Document classifier to identify and filter landing documents for promotion in Checkpoint search, including offline processing of two federal sources.",
+              "use": "ready",
+              "evidence_basis": "peer_corroborated",
+              "evidence_refs": [
+                "cp-general-document-classifier-lead",
+                "cp-gdp-offline-2-sources",
+                "cp-delivered-to-product-oct2021"
               ],
-              "weak_points": [
-                "Search quality impact is not measured in a verified way."
-              ],
-              "status": "supported",
-              "skills": [
-                "Semantic search",
-                "Sentence embeddings",
-                "Information retrieval",
-                "Text classification"
+              "tags": [
+                "search",
+                "classification",
+                "technical_leadership"
               ]
             },
             {
-              "id": "kf-cp-latency-sme",
-              "claim": "Identified the retrieval gap with SMEs and customer feedback and integrated the change within search latency constraints.",
-              "strong_points": [
-                "Shows user-driven problem finding and production constraints awareness."
+              "id": "CP-EXPERIMENTS",
+              "text": "Ran document-classification experiments, including unsupervised clustering, that helped focus the team's research and contributed code and algorithms to the delivered search improvement.",
+              "use": "optional",
+              "evidence_basis": "peer_corroborated",
+              "evidence_refs": [
+                "cp-clustering-experiments",
+                "cp-experiments-informed-research-and-code"
               ],
-              "weak_points": [],
-              "status": "supported",
-              "metric": {
-                "value": "~100ms latency budget",
-                "basis": "Confirmed by Emad on 2026-10-09 as the real budget for the search request path.",
-                "verified": true
-              },
-              "skills": [
-                "Latency constraints",
-                "Stakeholder collaboration"
+              "tags": [
+                "experimentation",
+                "clustering",
+                "search"
               ]
             },
             {
-              "id": "kf-cp-access-improvement",
-              "claim": "Improved access to conceptual documents by 95%.",
-              "strong_points": [
-                "A strong quantified outcome if substantiated."
+              "id": "CP-QUERY",
+              "text": "Designed and shipped a sentence-embedding query-intent classifier to distinguish general conceptual queries from specific tax lookups and promote suitable higher-level documents.",
+              "use": "confirm_before_use",
+              "evidence_basis": "user_confirmed_with_unresolved_component_relationship",
+              "evidence_refs": [
+                "kf-cp-intent-classifier",
+                "cp-retrospective-feature-stage-stack"
               ],
-              "weak_points": [
-                "Measurement method not recorded; prepare an explanation (what 'access' meant and how it was measured)."
-              ],
-              "status": "supported",
-              "metric": {
-                "value": "95% improvement in access to conceptual documents",
-                "basis": "Confirmed by Emad on 2026-10-09 as defensible; measurement method not recorded.",
-                "verified": true
-              },
-              "skills": [
-                "Search relevance"
-              ]
-            },
-            {
-              "id": "kf-cp-clustering",
-              "claim": "Used clustering algorithms in the Checkpoint sentence-embedding and re-ranking project. Confirmed by Emad during the 2026-10-13 resume discussion.",
-              "strong_points": [
-                "Direct clustering experience tied to a concrete semantic-search project."
-              ],
-              "weak_points": [
-                "Specific algorithms, integration details, and clustering evaluation scores are not recorded.",
-                "No separate production status or numerical benefit is established for the clustering component.",
-                "Emad requested Clustering Models as a standalone resume skill; do not merge it with Sentence Embeddings or attribute the existing 95% outcome specifically to clustering."
-              ],
-              "status": "supported",
-              "skills": [
-                "Clustering models",
-                "Semantic search",
-                "Sentence embeddings",
-                "Re-ranking"
+              "tags": [
+                "sentence_embeddings",
+                "intent_classification",
+                "semantic_search"
               ]
             }
+          ],
+          "scope_notes": [
+            "The query-intent account remains user-confirmed; peers independently describe document classification. The relationship and personal ownership across these stages need reconciliation before combining them in one architecture claim.",
+            "Keep clustering as supported experimentation; algorithm names, clustering-specific outcomes, and deployment are unestablished.",
+            "The 95% access claim has an unresolved definition. Approximately 100 ms is a request-path latency budget, not an achieved runtime or percentile."
           ]
         }
       ]
@@ -744,33 +592,20 @@
       "id": "inago",
       "company": "INAGO Inc.",
       "location": "Toronto, Canada",
-      "period": "Jul 2018 - Jun 2021",
-      "period_note": "",
-      "titles": [
-        {
-          "title": "NLP & Machine Learning Engineer",
-          "verified": true
-        }
-      ],
-      "notes": "",
-      "role_bullets": [
-        "Developed domain-specific NLP and language-understanding systems spanning data preparation, model training, evaluation, and application integration."
-      ],
+      "resume_title": "NLP & Machine Learning Engineer",
+      "dates": {
+        "start": "2018-07",
+        "end": "2021-06",
+        "display": "Jul 2018 - Jun 2021"
+      },
+      "role_context": "Developed domain-specific NLP and text-generation systems through data preparation, model training, evaluation, and university research collaboration.",
       "projects": [
         {
           "id": "inago-question-generation",
-          "name": "Automated Question Generation from Documents",
-          "product": "",
+          "name": "Automated question generation from documents",
           "period": "2020",
-          "period_approximate": true,
-          "stage": "research",
-          "stage_note": "Research collaboration with university partners.",
-          "personal_scope": "Fine-tuned T5 to generate questions from documents, explored input representations, and evaluated generated text with BLEURT.",
-          "team_context": "Research collaboration with university partners.",
-          "notes": "",
-          "bullets": [
-            "Fine-tuned T5 to generate questions from documents, explored input representations, and evaluated generated text with BLEURT in a research collaboration with university partners."
-          ],
+          "stage": "Research collaboration with university partners; deployment of the named T5 model is not established.",
+          "customer_or_team_need": "Generate questions from documents to support question-answering data preparation.",
           "stack": [
             "Python",
             "PyTorch",
@@ -778,246 +613,196 @@
             "T5",
             "BLEURT"
           ],
-          "stack_unconfirmed": [
-            "spaCy"
-          ],
-          "key_facts": [
+          "bullets": [
             {
-              "id": "kf-qg-t5",
-              "claim": "Fine-tuned T5 for question generation from documents, experimenting with input representations and evaluating output with BLEURT.",
-              "strong_points": [
-                "Hands-on transformer fine-tuning and generation evaluation predating the LLM wave.",
-                "University research collaboration."
+              "id": "QG-T5",
+              "text": "Fine-tuned T5 for question generation from documents, experimented with input representations, and evaluated generated text with BLEURT in a university research collaboration.",
+              "use": "ready",
+              "evidence_basis": "user_confirmed_with_contemporaneous_resume_provenance",
+              "evidence_refs": [
+                "kf-qg-t5",
+                "inago-t5-2021-record"
               ],
-              "weak_points": [
-                "Research setting, not production.",
-                "Measurement method not recorded; prepare an explanation."
-              ],
-              "status": "supported",
-              "metric": {
-                "value": "40% less manual data curation effort",
-                "basis": "Confirmed by Emad on 2026-10-09 as defensible; measurement method not recorded.",
-                "verified": true
-              },
-              "skills": [
-                "Transformer fine-tuning",
-                "T5",
-                "Text generation",
-                "NLG evaluation",
-                "PyTorch"
+              "tags": [
+                "transformer_fine_tuning",
+                "nlp",
+                "generation",
+                "evaluation"
               ]
             }
+          ],
+          "scope_notes": [
+            "The 40% curation-effort claim is retained separately; historical repetition does not establish its calculation or a model-quality gain."
           ]
         },
         {
           "id": "inago-nlu",
-          "name": "Domain-Specific Language Understanding",
-          "product": "",
+          "name": "Domain-specific natural-language understanding",
           "period": "2019",
-          "period_approximate": true,
-          "stage": "research",
-          "stage_note": "Stage unconfirmed; confirm whether these models were integrated into a product.",
-          "personal_scope": "Trained domain Word2Vec embeddings and built LSTM-based natural-language-understanding models with interpretability testing.",
-          "team_context": "",
-          "notes": "",
-          "bullets": [
-            "Trained domain Word2Vec embeddings and built LSTM-based natural-language-understanding models with interpretability testing."
-          ],
+          "stage": "Model-development work; exact integration and production stage are unconfirmed.",
+          "customer_or_team_need": "Improve domain-specific language understanding and examine model behavior.",
           "stack": [
             "Python",
             "PyTorch",
             "Word2Vec",
             "LSTM"
           ],
-          "stack_unconfirmed": [],
-          "key_facts": [
-            {
-              "id": "kf-nlu-lstm",
-              "claim": "Trained domain-specific Word2Vec embeddings and LSTM-based NLU models with interpretability testing.",
-              "strong_points": [
-                "Deep-learning NLP fundamentals plus model interpretability."
-              ],
-              "weak_points": [
-                "Accuracy gains and deployment are not documented."
-              ],
-              "status": "supported",
-              "skills": [
-                "NLU",
-                "Word2Vec",
-                "LSTM",
-                "Model interpretability",
-                "Deep learning"
-              ]
-            }
-          ]
-        },
-        {
-          "id": "inago-conversational-qa",
-          "name": "Conversational Question Answering with NLP & LSTM Models",
-          "product": "",
-          "period": "2018",
-          "period_approximate": true,
-          "stage": "research",
-          "stage_note": "Developed with an industry partner.",
-          "personal_scope": "Developed a conversational question-answering system using syntactic and semantic document analysis, LSTM-based text tagging, and semi-automatically generated ontologies to interpret user questions and identify intent. Also used and experimented with knowledge graphs in INAGO research.",
-          "team_context": "Industry partner collaboration.",
-          "notes": "Clarified by Emad on 2026-10-13: the application title should emphasize NLP and deep RNN/LSTM models, not knowledge graphs. Ontology generation was semi-automatic. LSTM-based tagging processed text/user questions for question and intent interpretation with ontologies. Exact tagging labels, NER-specific model details, ontology construction steps, graph technology, and measured outcomes remain unspecified.",
           "bullets": [
-            "Developed a conversational question-answering system combining syntactic and semantic document analysis with LSTM-based text tagging. Used semi-automatically generated ontologies to interpret user questions and identify intent, and experimented with knowledge graphs for knowledge representation in an industry research collaboration."
-          ],
-          "stack": [
-            "Python",
-            "spaCy",
-            "Knowledge graphs",
-            "LSTM",
-            "Text tagging",
-            "Semi-automatic ontology generation"
-          ],
-          "stack_unconfirmed": [],
-          "key_facts": [
             {
-              "id": "kf-cqa-system",
-              "claim": "Developed a conversational question-answering system using syntactic and semantic document analysis and semi-automatic ontology generation with an industry partner. Semi-automatic scope clarified by Emad on 2026-10-13.",
-              "strong_points": [
-                "Question answering and dialogue systems connect to today's conversational AI roles.",
-                "Continuation of M.Sc. thesis work on interactive QA."
+              "id": "NLU-MODELS",
+              "text": "Trained domain-specific Word2Vec embeddings and LSTM-based NLU models, with detailed testing of model behavior and interpretability.",
+              "use": "ready",
+              "evidence_basis": "user_confirmed_with_contemporaneous_resume_provenance",
+              "evidence_refs": [
+                "kf-nlu-lstm",
+                "inago-word2vec-lstm-testing"
               ],
-              "weak_points": [
-                "Research collaboration; usage and results are not documented."
-              ],
-              "status": "supported",
-              "skills": [
-                "Question answering",
-                "Dialogue systems",
-                "Ontology generation",
-                "spaCy"
-              ]
-            },
-            {
-              "id": "kf-cqa-knowledge-graphs",
-              "claim": "Used and experimented with knowledge graphs in INAGO research. Confirmed by Emad on 2026-10-13.",
-              "strong_points": [
-                "Direct knowledge-graph experimentation complements the established ontology and conversational-QA research."
-              ],
-              "weak_points": [
-                "Exact graph construction, algorithms, database technology, and measured outcomes are not recorded.",
-                "Research scope only; no production deployment, GraphRAG implementation, or graph-database experience is established."
-              ],
-              "status": "supported",
-              "skills": [
-                "Knowledge graphs",
-                "Knowledge representation"
-              ]
-            },
-            {
-              "id": "kf-cqa-lstm-tagging-ontology-intent",
-              "claim": "Used LSTM-based text tagging and semi-automatically generated ontologies to interpret user questions and identify intent in INAGO conversational-QA research. Clarified by Emad on 2026-10-13.",
-              "strong_points": [
-                "Concrete NLP mechanism linking neural text processing with ontology-based question interpretation.",
-                "Supports LSTM, text tagging, question answering, and ontology-generation skills without relying on generic graph keywords."
-              ],
-              "weak_points": [
-                "Exact tagging labels and named-entity-recognition-specific scope are not established.",
-                "No new deployment, adoption, or quantified quality result is recorded."
-              ],
-              "status": "supported",
-              "skills": [
-                "LSTM",
-                "Text tagging",
-                "Question answering",
-                "Intent understanding",
-                "Semi-automatic ontology generation"
+              "tags": [
+                "deep_learning",
+                "nlp",
+                "embeddings",
+                "interpretability"
               ]
             }
+          ],
+          "scope_notes": [
+            "No numerical accuracy gain is recorded. Operational logs mention NLU releases, but their linkage to these particular models and environments is unresolved."
           ]
         }
       ]
     }
   ],
-  "skills_inventory": [
+  "research_projects": [
     {
-      "category": "Languages and data",
-      "items": [
+      "id": "inago-conversational-qa",
+      "name": "Conversational question answering with NLP and LSTM models",
+      "period": "2018",
+      "stage": "Academic/industry research collaboration; exact York University versus INAGO phases need confirmation.",
+      "customer_or_team_need": "Interpret questions and user intent using document analysis and structured knowledge.",
+      "stack": [
         "Python",
-        "SQL",
-        "Java",
-        "Scala",
-        "Bash",
-        "pandas",
-        "NumPy",
-        "Spark/PySpark",
-        "PostgreSQL",
-        "Snowflake",
-        "Elasticsearch",
-        "OpenSearch"
-      ],
-      "caveats": ""
-    },
-    {
-      "category": "Machine learning and NLP",
-      "items": [
-        "scikit-learn",
-        "PyTorch",
-        "XGBoost",
-        "Hugging Face Transformers",
         "spaCy",
-        "NLTK",
-        "sentence embeddings",
-        "classification",
-        "information retrieval",
-        "language understanding",
-        "supervised learning",
-        "evaluation and dataset preparation",
-        "knowledge graphs",
-        "knowledge representation",
         "LSTM",
         "text tagging",
         "semi-automatic ontology generation",
-        "clustering models",
-        "model training and evaluation",
-        "F1 score",
-        "ROC-AUC",
-        "MRR",
-        "MAP",
-        "Recall@k",
-        "transformer fine-tuning (T5)",
-        "knowledge extraction and representation (knowledge graphs, ontologies)"
+        "knowledge-graph experimentation"
       ],
-      "caveats": "Evaluation metrics F1 score, ROC-AUC, MRR, MAP, and Recall@k were selected by Emad for skills on 2026-10-13. Treat them as working-knowledge claims; project-specific use and measured results are not established by that selection. Emad said he is unfamiliar with NDCG; exclude it. Do not add silhouette score or unconfirmed clustering algorithm names."
-    },
-    {
-      "category": "LLM systems",
-      "items": [
-        "PydanticAI agent configuration and orchestration prototypes",
-        "prompt design",
-        "LLM-as-judge evaluation migration",
-        "citation checking",
-        "source-grounded summarization",
-        "OpenAI API",
-        "Agent harness engineering (configuration, tools, agent wiring)",
-        "Agentic frameworks (PydanticAI)",
-        "Prompt and context engineering",
-        "LLM evaluation (LLM-as-judge, SME review)",
-        "Grounding and source citations",
-        "Model selection (quality, latency, cost)"
+      "bullets": [
+        {
+          "id": "CQA-RESEARCH",
+          "text": "Developed a conversational question-answering system combining syntactic and semantic document analysis, LSTM-based text tagging, and semi-automatically generated ontologies for question and intent interpretation.",
+          "use": "optional",
+          "evidence_basis": "user_confirmed",
+          "evidence_refs": [
+            "kf-cqa-system",
+            "kf-cqa-lstm-tagging-ontology-intent"
+          ],
+          "tags": [
+            "question_answering",
+            "nlp",
+            "lstm",
+            "knowledge_representation"
+          ]
+        }
       ],
-      "caveats": "RAG appears in prior skills lists but needs a specific defensible project example before it is highlighted. LangGraph was suggested but personal use/familiarity has not been established; exclude it. Agent Harness Engineering is a broad skill label supported by configuration and orchestration contributions, not proof of complete agent-runtime ownership."
-    },
-    {
-      "category": "Cloud and delivery",
-      "items": [
-        "AWS SageMaker Studio and Pipelines",
-        "S3",
-        "EMR",
-        "CloudFormation",
-        "Docker",
-        "MLflow",
-        "research-to-engineering handoff",
-        "work with SMEs"
+      "scope_notes": [
+        "Retained outside employment projects because historical resumes place it at York University while v2 nests it under INAGO. Use as a separate research project until phases are reconciled.",
+        "Knowledge-graph experimentation is supported; a production graph database, GraphRAG implementation, fully automatic ontology construction, and exact NER labels are not."
       ],
-      "caveats": "Confirm direct Docker scope. Do not add Kubernetes, model-serving APIs, or observability ownership without a concrete example."
+      "affiliation_status": "confirm_before_employer_attribution"
     }
   ],
+  "skills": {
+    "project_supported": {
+      "languages_and_data": [
+        "Python",
+        "SQL",
+        "PostgreSQL",
+        "pandas",
+        "Spark/PySpark",
+        "XML/JSON processing",
+        "annotation schema design"
+      ],
+      "ml_and_nlp": [
+        "PyTorch",
+        "Hugging Face Transformers",
+        "T5 fine-tuning",
+        "Word2Vec",
+        "LSTM",
+        "text classification",
+        "sentence embeddings",
+        "clustering experiments",
+        "information retrieval",
+        "entity-resolution data workflows",
+        "BLEURT"
+      ],
+      "llm_systems": [
+        "PydanticAI",
+        "agent configuration and tool wiring",
+        "prompt and context engineering",
+        "source-grounded summarization",
+        "LLM verification and citations",
+        "SME evaluation workflow automation",
+        "LLM-as-judge tooling migration",
+        "hosted-model comparison",
+        "GPT-4",
+        "Claude Sonnet",
+        "Bing Search API"
+      ],
+      "ml_workflows_and_cloud": [
+        "AWS SageMaker Studio",
+        "AWS SageMaker Pipelines",
+        "CloudFormation",
+        "MLflow",
+        "reusable training/evaluation pipelines",
+        "Snowflake processing/training proofs of concept",
+        "Poetry"
+      ],
+      "collaboration": [
+        "research-to-engineering implementation",
+        "SME and product feedback",
+        "requirements clarification",
+        "code review",
+        "technical documentation",
+        "colleague enablement"
+      ]
+    },
+    "additional_inventory": {
+      "items": [
+        "NumPy",
+        "scikit-learn",
+        "XGBoost",
+        "NLTK",
+        "Java",
+        "Scala",
+        "Bash",
+        "S3",
+        "EMR",
+        "Elasticsearch",
+        "OpenAI API"
+      ],
+      "use": "Retained from v2 skills inventory. Use where relevant and interview-defensible; do not infer specific project ownership, proficiency level, or measured outcomes from a list entry."
+    },
+    "bounded_experience": {
+      "OpenSearch": "Helped stand up OpenSearch for NuCLEAR; no production-administration claim.",
+      "knowledge_graphs": "Research experimentation and knowledge representation; no production GraphRAG or graph-database implementation established.",
+      "evaluation_metrics": "Working knowledge of F1, ROC-AUC, MRR, MAP, and Recall@k selected by the user; not evidence of use or measured gains in every project.",
+      "CI/CD": "Pair-programming and delivery contributions in Business AI; evaluation-repository CI/CD integration remained a future goal."
+    },
+    "do_not_add_without_confirmation": [
+      "RAG implementation",
+      "LangGraph",
+      "MCP server implementation",
+      "Kubernetes",
+      "production model-serving ownership",
+      "observability ownership",
+      "Docker implementation scope",
+      "NDCG",
+      "silhouette score",
+      "unrecorded clustering algorithms",
+      "BERT fine-tuning"
+    ]
+  },
   "education": [
     {
       "institution": "York University",
@@ -1064,143 +849,283 @@
       "verify": "Confirm bibliographic details."
     }
   ],
-  "interview_stories": [
-    {
-      "id": "story-research-to-retraining",
-      "title": "Research to repeatable training",
-      "project_refs": [
-        "tr-er-retraining"
-      ],
-      "outline": "Why a manually managed model workflow was a bottleneck; design and implementation of the SageMaker DAG; reusable components, parallel experimentation, MLflow tracking; before/after workflow and actual adoption.",
-      "open_questions": [
-        "Personal architectural tradeoffs still to document."
-      ]
-    },
-    {
-      "id": "story-label-imbalance",
-      "title": "Experimentation under label imbalance",
-      "project_refs": [
-        "tr-er-retraining"
-      ],
-      "outline": "Positive-heavy annotations versus mostly non-match candidate pairs; negative sampling, holdout discipline, comparison with the legacy model, and SME checks.",
-      "open_questions": [
-        "Clarify which decisions and code Emad owned."
-      ]
-    },
-    {
-      "id": "story-aws-to-snowflake",
-      "title": "AWS to Snowflake exploration",
-      "project_refs": [
-        "tr-er-retraining"
-      ],
-      "outline": "The processing and training proofs of concept Emad implemented; compatibility and feature gaps.",
-      "open_questions": [
-        "What findings were accepted, rejected, or deferred."
-      ]
-    },
-    {
-      "id": "story-trustworthy-llm-output",
-      "title": "Trustworthy LLM output",
-      "project_refs": [
-        "tr-business-ai"
-      ],
-      "outline": "Product-manager exemplar summaries, structured XML rules versus free-text extraction prompts, section-level SME reviews, extraction/prompt revisions, entity-name verification, and citation links.",
-      "open_questions": [
-        "No specific SME error example is recalled; do not invent one."
-      ]
-    },
-    {
-      "id": "story-agent-config-and-eval",
-      "title": "Agent prototype configuration and evaluation migration",
-      "project_refs": [
-        "tr-investigate"
-      ],
-      "outline": "Why Emad centralized prompts, tool descriptions, and agent wiring in a config file for faster experiments; why the team later separated stable definitions; single-agent versus manager/subagent exploration; migration of existing judge code; and unfinished Claude caching research.",
-      "open_questions": [
-        "Distinguish the team's decisions and refactors from Emad's direct implementation."
-      ]
-    },
-    {
-      "id": "story-secure-ml-infra",
-      "title": "Secure ML infrastructure",
-      "project_refs": [
-        "tr-er-infrastructure"
-      ],
-      "outline": "PII isolation, schema and annotation reconciliation, and the transition from ad hoc runs to a reproducible scheduled pipeline.",
-      "open_questions": []
-    }
-  ],
-  "claim_checks": [
-    {
-      "topic": "Title and dates",
-      "detail": "Resolved 2026-10-09: resumes use \"Senior Machine Learning Engineer II (Research)\" and \"Jul 2021 - Present\". Senior Research Engineer II is believed to be the official title; confirm against an HR record if a background check needs exact titles.",
-      "project_refs": []
-    },
-    {
-      "topic": "Snowflake ownership",
-      "detail": "Emad worked specifically on the Snowflake processing pipeline, in addition to data-processing and model-training proofs of concept. Confirm the pipeline's inputs, outputs, deployment status, and exact individual design and implementation before a stronger bullet.",
-      "project_refs": [
-        "tr-er-retraining"
-      ]
-    },
-    {
-      "topic": "Retraining efficiency",
-      "detail": "Resolved 2026-10-09: use \"an estimated ~40%\" faster experiment turnaround; explain as researcher time per experiment round.",
-      "project_refs": [
-        "tr-er-retraining"
-      ]
-    },
-    {
-      "topic": "Entity matching outcomes",
-      "detail": "Obtain model scores and comparison method if available. The XGBoost model was in early testing and used in a fresh database build; no production-serving or measured quality-gain claim is established.",
-      "project_refs": [
-        "tr-er-retraining"
-      ]
-    },
-    {
-      "topic": "Other numerical claims",
-      "detail": "Confirmed by Emad 2026-10-09 (methods not recorded): Checkpoint 95%, ~100ms latency, hundreds of reports/day, 40% curation effort, and ~800M entities / 700 idents/sec as system context. Still unverified: annotation scale (hundreds of thousands of records). The cache-cost-savings claim is retracted.",
-      "project_refs": [
+  "publication_use": "Select one or two relevant entries when useful, usually the Canadian AI 2020 paper and/or thesis. Preserve coauthorship; verify full citation and author order before expanding bibliographic details.",
+  "tailoring_profiles": {
+    "general_mle": {
+      "emphasis": "Breadth across delivered ML/LLM components, reusable pipelines, evaluation, and technical workstream ownership.",
+      "summary_ref": "general_mle",
+      "prioritized_project_ids": [
         "tr-business-ai",
-        "tr-checkpoint-search",
-        "inago-question-generation",
+        "tr-er-retraining",
         "tr-er-infrastructure",
         "tr-investigate"
-      ]
+      ],
+      "ranked_bullet_pool": [
+        "BAI-EXTRACT",
+        "RET-PIPELINE",
+        "INV-EVAL",
+        "INF-OWNERSHIP",
+        "INF-SCHEMA",
+        "TR-SQL",
+        "RET-EVAL",
+        "BAI-VERIFY",
+        "QG-T5",
+        "NLU-MODELS"
+      ],
+      "selection_note": "Balance product delivery, model workflows, and collaboration; select approximately five or six TR bullets and one or two earlier NLP bullets as space permits."
     },
-    {
-      "topic": "Agent production scope",
-      "detail": "Confirm which prototype/configuration and evaluation-repository work others used or was integrated. Distinguish those contributions from the team's selection of PydanticAI and the wider commercial launch.",
-      "project_refs": [
-        "tr-investigate"
-      ]
-    },
-    {
-      "topic": "Business AI evaluation",
-      "detail": "Confirm personally observed production volume, evaluation rubric, and sample count if available. Product-manager exemplars and SME annotation rounds are established, but no precise before/after quality metric or specific SME failure example is available. The project researcher led much of the ambiguous-text prompt definition; Emad personally implemented some extraction and prompt changes.",
-      "project_refs": [
-        "tr-business-ai"
-      ]
-    },
-    {
-      "topic": "Position-specific skills",
-      "detail": "Keep Kubernetes, production model-hosting services, direct RAG implementation, and unverified platform/leadership claims out of tailored applications until supported by examples.",
-      "project_refs": []
-    },
-    {
-      "topic": "Evaluation metric skills and exclusions",
-      "detail": "Resolved 2026-10-13: Emad selected F1 score, ROC-AUC, MRR, MAP, and Recall@k for the Model Training & Evaluation skill. No specific project use, metric values, or evaluation-method ownership is established by this selection. Exclude NDCG (Emad is unfamiliar), silhouette score, and other unselected metrics. Keep outstanding entity-resolution evaluation ownership checks intact.",
-      "project_refs": [
+    "genai_agentic": {
+      "emphasis": "Configurable agents, repeatable expert evaluation, source-grounded generation, verification, and model-selection tradeoffs.",
+      "summary_ref": "genai_agentic",
+      "prioritized_project_ids": [
+        "tr-investigate",
+        "tr-business-ai",
         "tr-er-retraining",
-        "tr-checkpoint-search"
+        "inago-question-generation"
+      ],
+      "ranked_bullet_pool": [
+        "INV-EVAL",
+        "INV-FACTORY",
+        "BAI-EXTRACT",
+        "BAI-VERIFY",
+        "BAI-ITERATE",
+        "BAI-MODELS",
+        "INV-JUDGE",
+        "INV-ENABLE",
+        "QG-T5"
+      ],
+      "selection_note": "Lead with hands-on factory/evaluation and production summarization. Include customer discovery for product-facing roles; do not imply ownership of a complete multi-agent runtime."
+    },
+    "ml_platform": {
+      "emphasis": "Reusable data and training components, reproducibility, annotation quality, secure research infrastructure, and integration boundaries.",
+      "summary_ref": "ml_platform",
+      "prioritized_project_ids": [
+        "tr-er-retraining",
+        "tr-er-infrastructure",
+        "tr-investigate",
+        "tr-business-ai"
+      ],
+      "ranked_bullet_pool": [
+        "RET-PIPELINE",
+        "INF-OWNERSHIP",
+        "INF-SCHEMA",
+        "RET-SNOWFLAKE",
+        "RET-EVAL",
+        "RET-EXPERIMENTS",
+        "INF-SECURE",
+        "TR-SQL",
+        "INV-EVAL",
+        "BAI-HARDEN"
+      ],
+      "selection_note": "Show internal adoption and reusable components. Keep production serving, live Snowflake migration, and whole-platform ownership outside the claim unless newly established."
+    },
+    "nlp_search": {
+      "emphasis": "Document classification, information retrieval, transformer fine-tuning, NLP modeling, data preparation, and evaluation.",
+      "summary_ref": "nlp_search",
+      "prioritized_project_ids": [
+        "tr-checkpoint-search",
+        "tr-business-ai",
+        "inago-question-generation",
+        "inago-nlu",
+        "tr-er-infrastructure"
+      ],
+      "ranked_bullet_pool": [
+        "CP-DOCUMENTS",
+        "CP-EXPERIMENTS",
+        "QG-T5",
+        "NLU-MODELS",
+        "TR-SQL",
+        "BAI-EXTRACT",
+        "BAI-MODELS",
+        "INF-SCHEMA"
+      ],
+      "selection_note": "Use the peer-supported GDP document-classification story by default. CP-QUERY is retained for use after component reconciliation; include the separate CQA research project only if relevant."
+    }
+  },
+  "metric_options": [
+    {
+      "id": "seven_sme_rounds",
+      "project_id": "tr-investigate",
+      "value": "Seven SME evaluation rounds kept on schedule",
+      "use": "ready; already included in INV-EVAL",
+      "basis": "Peer-observed functional delivery outcome.",
+      "limit": "Not a model-quality improvement, seven controlled experiments, or evidence every project deliverable was on time.",
+      "evidence_refs": [
+        "nova-seven-rounds"
       ]
     },
     {
-      "topic": "SQL and candidate blocking",
-      "detail": "Resolved 2026-10-14: extensive SQL/PostgreSQL data selection and grouped/category analysis in entity-resolution data/training workflows, plus name/address-based candidate blocking on the person-authority database. Roughly 800M corpus entities narrowed to hundreds or a few thousand candidates; roughly 10-15 strategies recalled. Keep numbers approximate and recall as a goal. Do not infer authorship of every strategy, indexing/query-plan optimization, measured recall or performance gains, downstream model ownership, or an exact blocking deployment stage/year. SQL is now supported; Snowflake-specific SQL scope remains unestablished.",
-      "project_refs": [
-        "tr-er-retraining"
+      "id": "estimated_research_turnaround",
+      "project_id": "tr-er-retraining",
+      "value": "Estimated approximately 40% faster experiment turnaround",
+      "use": "optional_with_explicit_estimate",
+      "allowed_wording": "Enabled parallel experiments and MLflow tracking, with an estimated approximately 40% improvement in researcher turnaround per experiment round.",
+      "basis": "User-approved estimate; no formal baseline.",
+      "limit": "Researcher time per experiment round, not model-training runtime or compute-cost reduction.",
+      "evidence_refs": [
+        "kf-er-parallel-experiments"
+      ]
+    },
+    {
+      "id": "entity_database_scale",
+      "project_id": "thomson-reuters",
+      "value": "Approximately 800M corpus entities; blocking yielded hundreds or a few thousand candidates",
+      "use": "optional_as_approximate_system_context",
+      "allowed_wording": "Used PostgreSQL name/address blocking to retrieve candidate entities from an approximately 800M-entity database for downstream matching and ranking.",
+      "basis": "User account; broader database size and approximate candidate-set sizes.",
+      "limit": "No full-table-scan, measured recall, personally authored-all-strategies, throughput, or pipeline-scale claim.",
+      "evidence_refs": [
+        "kf-er-sql-candidate-blocking",
+        "kf-infra-system-scale"
+      ]
+    },
+    {
+      "id": "report_volume",
+      "project_id": "tr-business-ai",
+      "value": "Hundreds of reports per day",
+      "use": "optional_user_confirmed_volume; omit from default bullets until the user is comfortable explaining the basis",
+      "allowed_wording": "Contributed summarization components to a production business-report workflow processing hundreds of reports per day.",
+      "basis": "User-confirmed approximate volume; measurement window and source not recorded.",
+      "limit": "Not a latency benchmark, personal throughput record, or measured customer benefit.",
+      "evidence_refs": [
+        "kf-bai-production"
+      ]
+    },
+    {
+      "id": "inago_curation_effort",
+      "project_id": "inago-question-generation",
+      "value": "40% less manual data-curation effort",
+      "use": "retained_user_confirmed_claim; confirm calculation before using in a new resume",
+      "basis": "User-confirmed and present in the April 2021 resume; methodology not recovered.",
+      "limit": "Not retracted. Do not turn into model-quality improvement or confuse with the entity-resolution turnaround estimate.",
+      "evidence_refs": [
+        "kf-qg-t5",
+        "inago-curation-40-history"
+      ]
+    },
+    {
+      "id": "checkpoint_access",
+      "project_id": "tr-checkpoint-search",
+      "value": "95% improvement in access to conceptual documents",
+      "use": "retained_user_confirmed_claim; omit until metric definition, baseline, and calculation are clarified",
+      "basis": "User-confirmed wording; no recovered measurement record.",
+      "limit": "Not retracted. Do not relabel as accuracy, recall, CTR, NDCG, or clustering improvement.",
+      "evidence_refs": [
+        "kf-cp-access-improvement"
+      ]
+    },
+    {
+      "id": "search_latency_budget",
+      "project_id": "tr-checkpoint-search",
+      "value": "Approximately 100 ms request-path latency budget",
+      "use": "optional_as_constraint",
+      "allowed_wording": "Worked within an approximately 100 ms search request-path latency budget.",
+      "basis": "User-confirmed budget.",
+      "limit": "Not achieved runtime, classifier-only latency, p95, or p99.",
+      "evidence_refs": [
+        "kf-cp-latency-sme"
+      ]
+    },
+    {
+      "id": "annotation_team_scale",
+      "project_id": "tr-investigate",
+      "value": "Approximately 120 SMEs in the supported team",
+      "use": "optional_with_team_size_qualification",
+      "basis": "Employee self-review; active unique users and per-round participation unknown.",
+      "limit": "Never say managed 120 people or that all 120 used every round.",
+      "evidence_refs": [
+        "nova-sme-scale"
+      ]
+    },
+    {
+      "id": "business_work_items",
+      "project_id": "tr-business-ai",
+      "value": "26+ user stories",
+      "use": "optional_lower_priority_than_technical_outcomes",
+      "basis": "Employee self-review of features, infrastructure, fixes, and QA.",
+      "limit": "Not 26 product features, customers, or independent business outcomes.",
+      "evidence_refs": [
+        "business-feature-delivery"
       ]
     }
-  ]
+  ],
+  "claim_controls": {
+    "required_before_submission": [
+      {
+        "topic": "TR employment end date",
+        "action": "Use the user-selected dates.resume_display for the resume. Confirm exact factual employment dates separately for employment-verification forms; the display preference does not verify current employment."
+      }
+    ],
+    "confirm_only_if_selected": [
+      "Exact official TR title for forms requiring the HR title.",
+      "NOVA / CLEAR Guided Research mapping to commercial CLEAR Investigate and which personal components reached the released product.",
+      "Checkpoint document-classification versus query-intent components before using CP-QUERY or combining their architectures.",
+      "York University versus INAGO phases before placing CQA under an employer.",
+      "Calculation of the 95% Checkpoint and 40% INAGO curation figures; basis of report volume if selected.",
+      "SageMaker versus Snowflake runtime boundaries before claiming a single migrated production system."
+    ],
+    "never_reintroduce": [
+      {
+        "claim": "Implemented prompt caching that saved approximately 25-30% of cost",
+        "reason": "Explicitly retracted; caching integration was unfinished and no savings measurement exists.",
+        "evidence_refs": [
+          "kf-inv-prompt-caching",
+          "nova-unfinished-caching"
+        ]
+      },
+      {
+        "claim": "Sole ownership of PydanticAI selection, the entire agent runtime, the original judge methodology, or the primary Business AI handover",
+        "reason": "These were team decisions, existing capabilities, or another engineer's lead responsibility."
+      },
+      {
+        "claim": "Personal ownership of product-wide public survey improvements or SwissText acceptance gains",
+        "reason": "Public customer/team results are context and do not isolate this candidate's contribution."
+      }
+    ],
+    "not_established": [
+      "CLEAR Investigate as Thomson Reuters' first agentic AI product.",
+      "Delivered throughput of 700 idents/second: v2 describes a system target with an unresolved unit definition.",
+      "Hundreds of thousands of labeled annotations personally processed.",
+      "Production deployment of the named INAGO T5/LSTM models or the 2026 XGBoost matcher.",
+      "End-to-end ownership of ML serving, company-wide AI foundations, regulatory certification, or organization-wide CI/CD.",
+      "Measured hallucination reduction, false-match reduction, model-quality lift, latency gains, or cost savings beyond explicitly permitted evidence.",
+      "Completed work supported only by proposals, planned goals, AI-assisted drafts, or terse activity logs.",
+      "People management, executive sponsorship, Staff/Principal scope, or ownership of every team decision."
+    ],
+    "public_context_rule": "Use public product descriptions only to explain the customer problem. Do not inherit public architectures, technologies, customer statistics, or adjacent TR research as personal implementation evidence.",
+    "compression_choices": "Omitted long interview scripts, DoorDash-specific readiness scoring, raw feedback quotations, activity-log inventories, general TR engineering research, public survey tables, and two low-priority academic course projects. The full v2 remains the detailed reference."
+  },
+  "source_registry": {
+    "full_master": "See meta.source. All evidence_refs resolve there; original source records were reviewed during the prior enrichment and are not newly reverified in this compacting pass.",
+    "current_cv": {
+      "filename": "EmadGohari_MLE_CV_2026.pdf",
+      "use": "Contact, education, publication, and presentation cross-check only; newer v2 corrections take precedence over its stale claims."
+    },
+    "peer_feedback": {
+      "url": "https://docs.google.com/spreadsheets/d/1pYsZgIwpelOKEdyR8E2NIrKZ2kQQEbKM/edit",
+      "use": "Peer observations across 2021-2026; see v2 for dated claim-level locators."
+    },
+    "review_2025": {
+      "url": "https://drive.google.com/file/d/1UPplPis5Vdv9W0OR_8xjhm7FubkOfNgc/view",
+      "use": "Distinguishes employee self-review from manager and peer observations."
+    },
+    "delivery_records_2026": {
+      "url": "https://docs.google.com/document/d/1VddByD8m1mLZdwbuutan94HSZkvLruXR6DKKassC03o/edit",
+      "use": "Dated manager summaries for component delivery; not general production proof."
+    },
+    "historical_resume_2021": {
+      "url": "https://drive.google.com/file/d/1t8uYeBOmM0Ntm1EIstcwUtpyngognXFJ/view",
+      "use": "Earlier provenance for INAGO modeling and the curation claim; not independent measurement."
+    },
+    "product_context": [
+      {
+        "url": "https://legal.thomsonreuters.com/en/products/clear-investigate",
+        "use": "Investigative workflow and customer context only; reviewed in v2 as of 2026-11-09."
+      },
+      {
+        "url": "https://legal.thomsonreuters.com/en/products/clear/features",
+        "use": "CLEAR business-report/RAS customer context only; reviewed in v2 as of 2026-11-09."
+      }
+    ]
+  }
 }

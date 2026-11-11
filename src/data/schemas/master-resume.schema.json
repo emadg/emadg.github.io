@@ -1,91 +1,342 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "master-resume.schema.json",
-  "title": "Master resume",
-  "description": "Evidence source for tailoring applications (src/data/master-resume.json). Not rendered directly; tailored resume.json variants are built from it.",
+  "title": "Compact master resume",
+  "description": "Curated factual source for senior ML resume tailoring. Evidence references resolve in the upstream full v2 source; this file is not rendered directly.",
   "type": "object",
-  "required": ["meta", "basics", "summaries", "experience", "skills_inventory", "education", "publications", "interview_stories", "claim_checks"],
+  "required": [
+    "meta",
+    "basics",
+    "summaries",
+    "experience",
+    "research_projects",
+    "skills",
+    "education",
+    "publications",
+    "publication_use",
+    "tailoring_profiles",
+    "metric_options",
+    "claim_controls",
+    "source_registry"
+  ],
   "additionalProperties": false,
   "properties": {
-    "$schema": { "type": "string" },
+    "$schema": {
+      "type": "string"
+    },
     "meta": {
       "type": "object",
-      "required": ["purpose", "last_updated", "tailoring_rule"],
+      "required": [
+        "document_type",
+        "format_version",
+        "derived_from_master_revision",
+        "updated",
+        "purpose",
+        "source",
+        "evidence_reference_rule",
+        "use_legend",
+        "generation_rules",
+        "suggested_generation_prompt"
+      ],
+      "additionalProperties": false,
       "properties": {
-        "purpose": { "type": "string" },
-        "last_updated": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
-        "tailoring_rule": { "type": "string" },
-        "status_legend": { "type": "object", "additionalProperties": { "type": "string" } }
+        "document_type": {
+          "const": "compact_master_resume_source"
+        },
+        "format_version": {
+          "type": "string"
+        },
+        "derived_from_master_revision": {
+          "type": "integer"
+        },
+        "updated": {
+          "type": "string",
+          "format": "date"
+        },
+        "purpose": {
+          "type": "string"
+        },
+        "source": {
+          "type": "object",
+          "required": [
+            "filename",
+            "content_date",
+            "library_file_id",
+            "url",
+            "sha256"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "filename": {
+              "type": "string"
+            },
+            "content_date": {
+              "type": "string",
+              "format": "date"
+            },
+            "library_file_id": {
+              "type": "string"
+            },
+            "url": {
+              "type": "string"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          }
+        },
+        "evidence_reference_rule": {
+          "type": "string"
+        },
+        "use_legend": {
+          "type": "object",
+          "required": [
+            "ready",
+            "optional",
+            "confirm_before_use"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "ready": {
+              "type": "string"
+            },
+            "optional": {
+              "type": "string"
+            },
+            "confirm_before_use": {
+              "type": "string"
+            }
+          }
+        },
+        "generation_rules": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "suggested_generation_prompt": {
+          "type": "string"
+        }
       }
     },
     "basics": {
       "type": "object",
-      "required": ["name", "headline", "location"],
+      "required": [
+        "name",
+        "headline",
+        "focus_areas",
+        "location",
+        "email",
+        "github",
+        "linkedin",
+        "website",
+        "experience_summary",
+        "positioning"
+      ],
+      "additionalProperties": false,
       "properties": {
-        "name": { "type": "string" },
-        "headline": { "type": "string" },
-        "focus_areas": { "$ref": "#/$defs/strings" },
-        "location": { "type": "string" },
-        "email": { "type": "string" },
-        "github": { "type": "string" },
-        "linkedin": { "type": "string" },
-        "website": { "type": "string" }
+        "name": {
+          "type": "string"
+        },
+        "headline": {
+          "type": "string"
+        },
+        "focus_areas": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "location": {
+          "type": "string"
+        },
+        "email": {
+          "type": "string"
+        },
+        "github": {
+          "type": "string"
+        },
+        "linkedin": {
+          "type": "string"
+        },
+        "website": {
+          "type": "string"
+        },
+        "experience_summary": {
+          "type": "string"
+        },
+        "positioning": {
+          "type": "string"
+        }
       }
     },
     "summaries": {
-      "type": "array",
-      "description": "Summary variants; add role-targeted ones (e.g. focus: \"agentic-ai\", \"ml-platform\").",
-      "items": {
-        "type": "object",
-        "required": ["id", "focus", "text"],
-        "additionalProperties": false,
-        "properties": {
-          "id": { "type": "string" },
-          "focus": { "type": "string" },
-          "text": { "type": "string" }
-        }
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
       }
     },
     "experience": {
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["id", "company", "location", "period", "titles", "projects"],
+        "required": [
+          "id",
+          "company",
+          "location",
+          "resume_title",
+          "dates",
+          "role_context",
+          "projects"
+        ],
         "additionalProperties": false,
         "properties": {
-          "id": { "type": "string" },
-          "company": { "type": "string" },
-          "location": { "type": "string" },
-          "period": { "type": "string" },
-          "period_note": { "type": "string" },
-          "titles": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "required": ["title", "verified"],
-              "additionalProperties": false,
-              "properties": {
-                "title": { "type": "string" },
-                "verified": { "type": "boolean" }
+          "id": {
+            "type": "string"
+          },
+          "company": {
+            "type": "string"
+          },
+          "team": {
+            "type": "string"
+          },
+          "location": {
+            "type": "string"
+          },
+          "resume_title": {
+            "type": "string"
+          },
+          "official_title_candidate": {
+            "type": "string"
+          },
+          "official_title_status": {
+            "type": "string"
+          },
+          "dates": {
+            "type": "object",
+            "required": [
+              "start",
+              "end"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "start": {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}$"
+              },
+              "end": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "pattern": "^\\d{4}-\\d{2}$"
+              },
+              "current_employment": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "status": {
+                "type": "string"
+              },
+              "legacy_display_in_v2": {
+                "type": "string"
+              },
+              "note": {
+                "type": "string"
+              },
+              "display": {
+                "type": "string"
+              },
+              "resume_display": {
+                "type": "string"
+              },
+              "resume_display_basis": {
+                "type": "string"
               }
             }
           },
-          "notes": { "type": "string" },
-          "role_bullets": { "$ref": "#/$defs/strings", "description": "Job-level bullets not tied to one project." },
-          "projects": { "type": "array", "items": { "$ref": "#/$defs/project" } }
+          "role_context": {
+            "type": "string"
+          },
+          "job_level_bullets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/bullet"
+            }
+          },
+          "job_level_scope_notes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "projects": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/project"
+            }
+          }
         }
       }
     },
-    "skills_inventory": {
+    "research_projects": {
       "type": "array",
       "items": {
-        "type": "object",
-        "required": ["category", "items"],
-        "additionalProperties": false,
-        "properties": {
-          "category": { "type": "string" },
-          "items": { "$ref": "#/$defs/strings" },
-          "caveats": { "type": "string" }
+        "$ref": "#/$defs/project"
+      }
+    },
+    "skills": {
+      "type": "object",
+      "required": [
+        "project_supported",
+        "additional_inventory",
+        "bounded_experience",
+        "do_not_add_without_confirmation"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "project_supported": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additional_inventory": {
+          "type": "object",
+          "required": [
+            "items",
+            "use"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "use": {
+              "type": "string"
+            }
+          }
+        },
+        "bounded_experience": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "do_not_add_without_confirmation": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
         }
       }
     },
@@ -93,16 +344,35 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["institution", "location", "degree", "period"],
+        "required": [
+          "institution",
+          "location",
+          "degree",
+          "period"
+        ],
         "additionalProperties": false,
         "properties": {
-          "institution": { "type": "string" },
-          "location": { "type": "string" },
-          "degree": { "type": "string" },
-          "period": { "type": "string" },
-          "grade": { "type": "string" },
-          "grade_optional": { "type": "boolean" },
-          "note": { "type": "string" }
+          "institution": {
+            "type": "string"
+          },
+          "location": {
+            "type": "string"
+          },
+          "degree": {
+            "type": "string"
+          },
+          "period": {
+            "type": "string"
+          },
+          "grade": {
+            "type": "string"
+          },
+          "grade_optional": {
+            "type": "boolean"
+          },
+          "note": {
+            "type": "string"
+          }
         }
       }
     },
@@ -110,93 +380,373 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["title", "venue", "year"],
+        "required": [
+          "title",
+          "venue",
+          "year",
+          "verify"
+        ],
         "additionalProperties": false,
         "properties": {
-          "title": { "type": "string" },
-          "venue": { "type": "string" },
-          "year": { "type": "string" },
-          "verify": { "type": "string", "description": "What still needs confirming; empty when verified." }
+          "title": {
+            "type": "string"
+          },
+          "venue": {
+            "type": "string"
+          },
+          "year": {
+            "type": "string"
+          },
+          "verify": {
+            "type": "string"
+          }
         }
       }
     },
-    "interview_stories": {
-      "type": "array",
-      "items": {
+    "publication_use": {
+      "type": "string"
+    },
+    "tailoring_profiles": {
+      "type": "object",
+      "additionalProperties": {
         "type": "object",
-        "required": ["id", "title", "project_refs", "outline"],
+        "required": [
+          "emphasis",
+          "summary_ref",
+          "prioritized_project_ids",
+          "ranked_bullet_pool",
+          "selection_note"
+        ],
         "additionalProperties": false,
         "properties": {
-          "id": { "type": "string" },
-          "title": { "type": "string" },
-          "project_refs": { "$ref": "#/$defs/strings" },
-          "outline": { "type": "string" },
-          "open_questions": { "$ref": "#/$defs/strings" }
+          "emphasis": {
+            "type": "string"
+          },
+          "summary_ref": {
+            "type": "string"
+          },
+          "prioritized_project_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "ranked_bullet_pool": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "selection_note": {
+            "type": "string"
+          }
         }
       }
     },
-    "claim_checks": {
+    "metric_options": {
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["topic", "detail"],
+        "required": [
+          "id",
+          "project_id",
+          "value",
+          "use",
+          "basis",
+          "limit",
+          "evidence_refs"
+        ],
         "additionalProperties": false,
         "properties": {
-          "topic": { "type": "string" },
-          "detail": { "type": "string" },
-          "project_refs": { "$ref": "#/$defs/strings" }
+          "id": {
+            "type": "string"
+          },
+          "project_id": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          },
+          "use": {
+            "type": "string"
+          },
+          "allowed_wording": {
+            "type": "string"
+          },
+          "basis": {
+            "type": "string"
+          },
+          "limit": {
+            "type": "string"
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "claim_controls": {
+      "type": "object",
+      "required": [
+        "required_before_submission",
+        "confirm_only_if_selected",
+        "never_reintroduce",
+        "not_established",
+        "public_context_rule",
+        "compression_choices"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "required_before_submission": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "topic",
+              "action"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "topic": {
+                "type": "string"
+              },
+              "action": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "confirm_only_if_selected": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "never_reintroduce": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "claim",
+              "reason"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "claim": {
+                "type": "string"
+              },
+              "reason": {
+                "type": "string"
+              },
+              "evidence_refs": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "not_established": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "public_context_rule": {
+          "type": "string"
+        },
+        "compression_choices": {
+          "type": "string"
+        }
+      }
+    },
+    "source_registry": {
+      "type": "object",
+      "required": [
+        "full_master",
+        "current_cv",
+        "peer_feedback",
+        "review_2025",
+        "delivery_records_2026",
+        "historical_resume_2021",
+        "product_context"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "full_master": {
+          "type": "string"
+        },
+        "current_cv": {
+          "$ref": "#/$defs/sourceRecord"
+        },
+        "peer_feedback": {
+          "$ref": "#/$defs/sourceRecord"
+        },
+        "review_2025": {
+          "$ref": "#/$defs/sourceRecord"
+        },
+        "delivery_records_2026": {
+          "$ref": "#/$defs/sourceRecord"
+        },
+        "historical_resume_2021": {
+          "$ref": "#/$defs/sourceRecord"
+        },
+        "product_context": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/sourceRecord"
+          }
         }
       }
     }
   },
   "$defs": {
-    "strings": { "type": "array", "items": { "type": "string" } },
-    "project": {
+    "bullet": {
       "type": "object",
-      "required": ["id", "name", "period", "stage", "personal_scope", "bullets", "stack", "key_facts"],
+      "required": [
+        "id",
+        "text",
+        "use",
+        "evidence_basis",
+        "evidence_refs",
+        "tags"
+      ],
       "additionalProperties": false,
       "properties": {
-        "id": { "type": "string" },
-        "name": { "type": "string" },
-        "product": { "type": "string" },
-        "period": { "type": "string" },
-        "period_approximate": { "type": "boolean" },
-        "stage": {
-          "enum": ["production", "internal", "prototype", "poc", "research"],
-          "description": "Same values as resume.schema.json project.stage."
+        "id": {
+          "type": "string"
         },
-        "stage_note": { "type": "string" },
-        "personal_scope": { "type": "string", "description": "What Emad personally designed, built, or decided." },
-        "team_context": { "type": "string", "description": "Team decisions and outcomes; not individual claims." },
-        "notes": { "type": "string", "description": "Design story, evaluation context, cautions." },
-        "bullets": { "$ref": "#/$defs/strings", "description": "Candidate resume bullets." },
-        "stack": { "$ref": "#/$defs/strings", "description": "Technologies confirmed for this project." },
-        "stack_unconfirmed": { "$ref": "#/$defs/strings", "description": "Technologies listed in older drafts but not confirmed for personal use here." },
-        "key_facts": { "type": "array", "items": { "$ref": "#/$defs/keyFact" } }
-      }
-    },
-    "keyFact": {
-      "type": "object",
-      "description": "A referenceable claim for project descriptions, impacts, and results.",
-      "required": ["id", "claim", "strong_points", "weak_points", "status"],
-      "additionalProperties": false,
-      "properties": {
-        "id": { "type": "string", "pattern": "^kf-" },
-        "claim": { "type": "string", "description": "One or two sentences summarizing the fact." },
-        "strong_points": { "$ref": "#/$defs/strings", "description": "Why this can be emphasized, and how far it can be pushed for role fit." },
-        "weak_points": { "$ref": "#/$defs/strings", "description": "What makes it harder to defend or prove in an interview." },
-        "status": { "enum": ["supported", "needs-verification", "retracted"] },
-        "metric": {
-          "type": "object",
-          "required": ["value", "basis", "verified"],
-          "additionalProperties": false,
-          "properties": {
-            "value": { "type": "string", "description": "e.g. \"~40% lower latency\", \"$X saved/yr\"" },
-            "basis": { "type": "string", "description": "How it was measured, or why it is uncertain." },
-            "verified": { "type": "boolean" }
+        "text": {
+          "type": "string"
+        },
+        "use": {
+          "enum": [
+            "ready",
+            "optional",
+            "confirm_before_use"
+          ]
+        },
+        "evidence_basis": {
+          "type": "string"
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
           }
         },
-        "skills": { "$ref": "#/$defs/strings", "description": "JD keywords this fact demonstrates." }
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "project": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "period",
+        "stage",
+        "customer_or_team_need",
+        "stack",
+        "bullets",
+        "scope_notes"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "period": {
+          "type": "string"
+        },
+        "stage": {
+          "type": "string"
+        },
+        "customer_or_team_need": {
+          "type": "string"
+        },
+        "stack": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "bullets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/bullet"
+          }
+        },
+        "scope_notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "aliases": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "affiliation_status": {
+          "type": "string"
+        },
+        "additional_supported_work": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "text",
+              "evidence_refs",
+              "limit"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "text": {
+                "type": "string"
+              },
+              "evidence_refs": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "limit": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "sourceRecord": {
+      "type": "object",
+      "required": [
+        "use"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "filename": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "use": {
+          "type": "string"
+        }
       }
     }
   }

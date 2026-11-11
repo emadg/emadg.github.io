@@ -40,7 +40,7 @@ src/
     blog/                   # Blog posts go here as .md files
   data/
     resume.json             # Resume shown on the site and in the PDF
-    master-resume.json      # Full evidence inventory with key facts (source for tailoring)
+    master-resume.json      # Compact factual source and claim controls for tailoring
     schemas/                # JSON Schemas for both files (editor validation)
   lib/
     resume.ts               # Resume helpers: data loading, **bold** rendering, flattening
@@ -64,7 +64,7 @@ All resume content lives in **`src/data/resume.json`**. Edit the JSON and the si
 
 Text in `summary`, experience `description`, and project `description`/`highlights` accepts `**bold**` markup. Use it for the key outcome of each project.
 
-`src/data/master-resume.json` is the longer evidence inventory used to tailor applications (not rendered). Each project there has `key_facts`: claims with `strong_points`, `weak_points`, a `status` (supported / needs-verification / retracted), and an optional `metric`.
+`src/data/master-resume.json` contains the compact v2 factual source for tailoring applications; the site does not render it. Projects contain candidate bullets labeled `ready`, `optional`, or `confirm_before_use`, with evidence references and scope notes. Use `tailoring_profiles`, `metric_options`, and `claim_controls` to select supported claims and preserve contribution boundaries. Evidence references resolve in the upstream full source identified by `meta.source`; they are not missing local records.
 
 The homepage headline, introduction, page title, and description also use `resume.json`, so the website and PDF share the same public profile. After updating it, regenerate both downloads with `npm run pdf` and `npm run pdf -- --ats` before building the site.
 
