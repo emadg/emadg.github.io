@@ -5,11 +5,11 @@ import type { Project } from "../lib/resume";
 const projectIds: Record<string, string> = {
   "Entity Resolution Retraining & Snowflake Pipelines: CLEAR":
     "model-retraining",
-  "Agentic Investigation System: CLEAR Investigate": "agent-tooling",
+  "CLEAR Investigate Agentic System: Agent Harness and Evaluations": "agent-tooling",
   "CLEAR Business AI: GenAI Report Summarization": "grounded-summarization",
   "Entity Resolution Data Infrastructure: CLEAR KYC/AML":
     "research-infrastructure",
-  "Semantic Search Improvement: Checkpoint Tax Research": "semantic-search",
+  "Search Improvement: Checkpoint Tax Research": "semantic-search",
   "Automated Question Generation from Documents": "question-generation",
   "Domain-Specific Language Understanding": "language-understanding",
   "Conversational Question Answering with NLP & LSTM Models":
@@ -105,10 +105,10 @@ export const expertise = [
   {
     category: "LLMs & Agents",
     featured: [
-      "Agentic Frameworks (PydanticAI)",
+      "Agentic Frameworks",
       "Prompt & Context Engineering",
       "LLM Evaluation (LLM-as-Judge, SME Review)",
-      "OpenAI API",
+      "Agent Harness Engineering",
     ],
     description:
       "Grounded generation, prompt and tool configuration, and evaluation informed by domain experts.",
@@ -119,9 +119,9 @@ export const expertise = [
     category: "Machine Learning & NLP",
     featured: [
       "PyTorch",
-      "Hugging Face Transformers",
+      "HuggingFace Libraries & Ecosystem",
       "Sentence Embeddings",
-      "Semantic Search",
+      "Semantic Search & Information Retrieval",
     ],
     description:
       "Language understanding, sentence embeddings, and search that reflects the intent of a question.",
@@ -131,8 +131,8 @@ export const expertise = [
   {
     category: "MLOps, Data & Cloud",
     featured: [
-      "AWS SageMaker (Studio, Pipelines)",
-      "Apache Spark (PySpark)",
+      "AWS SageMaker",
+      "Apache Spark",
       "Experiment Tracking (MLflow)",
       "Snowflake",
     ],

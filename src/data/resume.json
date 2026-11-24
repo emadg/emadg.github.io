@@ -9,47 +9,37 @@
     "linkedin": "linkedin.com/in/emad-gohari",
     "website": "EmadGohari.com"
   },
-  "summary": "Senior machine learning engineer with **8 years of experience** building ML, NLP, and LLM systems from research to production. At Thomson Reuters Labs, shipped **production GenAI summarization and semantic search**, contributed agent configuration and evaluation tooling to a **commercially launched agentic AI product**, and built **model-retraining pipelines and PII-secure data infrastructure** for CLEAR entity resolution. Combines hands-on model development with reproducible experimentation and evaluation, working with researchers, domain experts, and product teams.",
+  "summary": "Senior machine learning engineer with **8 years of experience** building ML, NLP, and LLM systems from research to production. At Thomson Reuters Labs, built **production GenAI summarization components**, agent experimentation and evaluation tooling, and **model-retraining pipelines and PII-secure data infrastructure** for CLEAR entity resolution. Combines **hands-on model development and technical workstream leadership** with reproducible experimentation and collaboration with researchers, domain experts, and product engineers.",
   "skills": [
     {
       "category": "LLMs & Agents",
       "items": [
         "LLM Agents & Tool Use",
         "Agent Harness Engineering",
-        "Agentic Frameworks (PydanticAI)",
+        "Agentic Frameworks",
         "Multi-Agent Orchestration",
         "Prompt & Context Engineering",
         "LLM Evaluation (LLM-as-Judge, SME Review)",
         "Grounding & Source Citation",
-        "Model Selection (Quality, Latency, Cost)",
-        "GPT-4",
-        "Claude",
-        "OpenAI API"
+        "Model Selection (Quality, Latency, Cost)"
       ]
     },
     {
       "category": "Machine Learning & NLP",
       "items": [
-        "Machine Learning",
         "Deep Learning",
         "NLP",
         "PyTorch",
-        "Hugging Face Transformers",
-        "Transformer Fine-Tuning (T5)",
-        "Model Training & Evaluation (F1 Score, ROC-AUC, MRR, MAP, Recall@k)",
-        "Text Classification & Text Tagging",
-        "Clustering Models",
+        "HuggingFace Libraries & Ecosystem",
+        "LLM Fine-Tuning",
+        "Model Training & Evaluation (F1, ROC-AUC)",
+        "Text Classification",
         "Sentence Embeddings",
-        "Semantic Search",
-        "Information Retrieval",
-        "Knowledge Extraction & Representation (Knowledge Graphs, Ontologies)",
-        "LSTM",
+        "Semantic Search & Information Retrieval",
+        "Knowledge Graphs & Ontologies",
         "scikit-learn",
         "XGBoost",
-        "spaCy",
-        "NLTK",
-        "pandas",
-        "NumPy"
+        "spaCy"
       ]
     },
     {
@@ -59,14 +49,15 @@
         "ML Pipelines",
         "Experiment Tracking (MLflow)",
         "Data Pipelines",
-        "AWS SageMaker (Studio, Pipelines)",
-        "Apache Spark (PySpark)",
+        "Data Preparation & Quality",
+        "AWS SageMaker",
+        "Apache Spark",
         "Snowflake",
-        "AWS (S3, EMR)",
-        "AWS CloudFormation",
+        "Amazon Web Services (AWS)",
         "PostgreSQL",
         "Elasticsearch",
-        "OpenSearch"
+        "pandas",
+        "NumPy"
       ]
     },
     {
@@ -87,13 +78,13 @@
       "location": "Toronto, Canada",
       "role": "Senior Machine Learning Engineer II (Research)",
       "period": "Jul 2021 - Present",
-      "description": "Applied ML at TR Labs for CLEAR, Thomson Reuters' due-diligence platform for KYC/AML screening and investigations, and Checkpoint, its tax research platform. Built LLM features and agent workflows, search models, training pipelines, and secure data infrastructure with researchers, subject-matter experts, and product engineering. Used **SQL/PostgreSQL for entity-resolution data analysis and name/address candidate blocking** before downstream ML matching and ranking.",
+      "description": "Applied ML at TR Labs for CLEAR, Thomson Reuters' due-diligence platform for KYC/AML screening and investigations, and the Checkpoint tax research platform. Built LLM features and agent workflows, search models, training pipelines, and secure data infrastructure with researchers, subject-matter experts, and product engineering teams. Worked across the ML lifecycle in a regulated environment, protecting PII and following security best practices.",
       "projects": [
         {
           "name": "Entity Resolution Retraining & Snowflake Pipelines: CLEAR",
           "period": "2026",
           "stage": "internal",
-          "description": "Designed and built an **on-demand model-retraining pipeline** on SageMaker Pipelines, turning researchers' feature-generation, training, and evaluation code into reusable DAG steps. Enabled **parallel experiments tracked in MLflow**, cutting experiment turnaround by an **estimated ~40%**. Built proof-of-concept Snowflake processing and training pipelines and assessed the gaps for migrating AWS research workflows to Snowflake.",
+          "description": "Designed and built an **on-demand model-retraining pipeline** on SageMaker Pipelines, turning researchers' feature-generation, training, and evaluation code into reusable steps. Enabled **parallel experiments tracked in MLflow**, improving researcher turnaround per experiment round by **an estimated 40%**. Added **evaluation of existing models without retraining**. Built Snowflake processing and training proofs of concept and assessed migration gaps.",
           "tech": [
             "Python",
             "AWS SageMaker Pipelines",
@@ -105,13 +96,14 @@
           ]
         },
         {
-          "name": "Agentic Investigation System: CLEAR Investigate",
+          "name": "CLEAR Investigate Agentic System: Agent Harness and Evaluations",
           "period": "2025 - 2026",
-          "stage": "production",
-          "description": "Contributed to **CLEAR Investigate, Thomson Reuters' commercially launched agentic AI product** for investigations. Built a **central PydanticAI configuration layer** for system prompts, tool descriptions and availability, and agent/subagent wiring, enabling experimenters to **reconfigure agents from one place** instead of editing scattered definitions. Migrated the team's existing **LLM-as-judge evaluation** capability into an organized repository for reuse and future CI/CD integration.",
+          "stage": "internal",
+          "description": "Built a **YAML-configurable PydanticAI agent factory**, centralizing prompts, tool availability, and agent wiring for repeatable experimentation. Automated **SME evaluation preparation, parallel agent runs, and task creation**, helping keep **seven evaluation rounds on schedule**. Migrated existing **LLM-as-judge evaluation** code into an organized repository for reuse and future CI/CD integration.",
           "tech": [
             "Python",
             "PydanticAI",
+            "YAML",
             "Claude",
             "Agent Harness Engineering",
             "Multi-Agent Orchestration",
@@ -121,9 +113,9 @@
         },
         {
           "name": "CLEAR Business AI: GenAI Report Summarization",
-          "period": "2024",
+          "period": "2024 - 2025",
           "stage": "production",
-          "description": "Built the LLM summarization workflow for CLEAR Business entity reports, **live in production processing hundreds of reports daily**. Designed selective XML extraction for **targeted per-section context** covering business overview, personnel, adverse media, and legal records. Integrated Bing Search and LLM verification to **reduce same-name entity mismatches** and linked claims to report sources. Refined extraction and prompts through SME annotation rounds against exemplars for **10-15 companies**, and compared **GPT-4 and Claude Sonnet on quality, latency, and cost** to inform model selection.",
+          "description": "Built extraction and verification components for CLEAR Business report summarization, **live in production processing hundreds of reports daily**. Designed selective XML extraction for **targeted per-section LLM context**. Integrated Bing Search and LLM verification to distinguish similarly named entities and **linked summary claims to report sources**. Refined extraction and prompts through SME review, and compared **GPT-4 and Claude Sonnet on quality, latency, and cost**. Contributed **automated checks, security remediation, and model registration** to production hardening.",
           "tech": [
             "Python",
             "GPT-4",
@@ -138,7 +130,7 @@
           "name": "Entity Resolution Data Infrastructure: CLEAR KYC/AML",
           "period": "2022 - 2024",
           "stage": "internal",
-          "description": "Built research data infrastructure for CLEAR's entity-resolution system spanning **~800M entities and billions of documents**, with a **700 idents/second target**. Designed a **PII-isolated AWS environment** with SageMaker Studio, CloudFormation, and per-researcher profiles; defined a **versioned schema reconciling two incompatible annotation sources**, with Spark and Python pipelines to merge records and surface label conflicts; and replaced manual runs with **scheduled, repeatable SageMaker Pipelines**.",
+          "description": "**Led gold-data preparation** and converted research scripts and notebooks into reusable modules for CLEAR entity resolution, supporting a system spanning **~800M entities and billions of documents**. Designed a **PII-isolated AWS environment** with SageMaker Studio, CloudFormation, and per-researcher profiles. Defined a **versioned schema reconciling two incompatible annotation sources**, built Spark/Python pipelines to merge records and surface label conflicts, and automated processing with **scheduled, repeatable SageMaker Pipelines**.",
           "tech": [
             "Python",
             "Apache Spark (PySpark)",
@@ -147,15 +139,16 @@
           ]
         },
         {
-          "name": "Semantic Search Improvement: Checkpoint Tax Research",
+          "name": "Search Improvement: Checkpoint Tax Research",
           "period": "2021",
           "stage": "production",
-          "description": "Shipped a **sentence-embedding query-intent classifier** for Checkpoint tax research, distinguishing broad conceptual queries from specific tax lookups to promote higher-level documents. **Improved access to conceptual documents by 95%** within a **~100ms latency budget**. Identified the retrieval gap through SME and customer feedback.",
+          "description": "**Led development of a rules-based document classifier** to identify conceptual tax documents for promotion in Checkpoint search. Delivered offline components to Product Engineering and ran **clustering experiments** that informed the team's approach. Contributed to a search improvement that **improved access to conceptual documents by 95%**, within a **~100 ms request-path latency budget**.",
           "tech": [
             "Python",
-            "Sentence Embeddings",
-            "Text Classification",
-            "Semantic Search"
+            "Document Classification",
+            "Rules & Heuristics",
+            "Clustering Experiments",
+            "Information Retrieval"
           ]
         }
       ]
@@ -244,12 +237,6 @@
       "title": "Time Aware Topic-based Recommender System",
       "venue": "Big Data & Information Analytics",
       "year": "2016",
-      "note": "co-authored"
-    },
-    {
-      "title": "A Study on Prediction of User's Tendency Toward Purchases in Websites based on Behavior Models",
-      "venue": "Information and Knowledge Technology (IKT), 6th Conference, IEEE",
-      "year": "2014",
       "note": "co-authored"
     }
   ]

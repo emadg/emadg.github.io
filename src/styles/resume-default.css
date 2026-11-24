@@ -57,7 +57,7 @@
 		.contact-info .contact-row { margin-top: 0; }
 
 		/* Default typography separates titles from descriptions and metadata. */
-		.clean { font-size: 10pt; line-height: 1.35; }
+		.clean { font-size: 10pt; line-height: 1.2; }
 		.clean h1 { font-size: 24pt; }
 		.clean .title { font-size: 11.5pt; line-height: 1.25; }
 		.clean .contact-row { font-size: 9pt; gap: 4pt 10pt; }
@@ -69,3 +69,8 @@
 		.clean .projects-heading { font-size: 11pt; text-transform: uppercase; margin-top: 7pt; }
 		.clean .job + .job > .job-head { border-top: 0.5pt solid #aaa; padding-top: 10pt; }
 		.clean .pub-title { font-size: 10.5pt; }
+		.clean header { margin-bottom: 8pt; padding-bottom: 6pt; }
+		.clean section, .clean .job { margin-bottom: 8pt; }
+		.clean section h2 { margin-bottom: 4pt; padding-bottom: 2pt; }
+		.clean .project { margin-bottom: 6pt; }
+		.clean .pub { margin-bottom: 5pt; }

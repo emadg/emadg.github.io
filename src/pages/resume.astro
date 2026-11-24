@@ -7,9 +7,8 @@ const resumeData = loadResume();
 const contact = resumeData.basics;
 const ats = process.env.RESUME_LAYOUT === 'ats';
 const compact = ats && process.env.RESUME_DENSITY === 'compact';
-// Keep formatting decisions local to the PDF; the portfolio keeps its emphasis.
-const inline = (text: string | null | undefined) =>
-	renderInline(ats ? text?.replace(/\*\*(.+?)\*\*/g, '$1') : text);
+// Preserve the source's bold emphasis in both PDF layouts.
+const inline = renderInline;
 const stageLabel = (project: Project) => STAGE_LABEL[project.stage] ?? project.stage;
 ---
 

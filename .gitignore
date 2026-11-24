@@ -26,6 +26,11 @@ pnpm-debug.log*
 # local job application materials
 /applications/
 
+# Temporary PDF previews and superseded local exports
+/tmp/
+/output/pdf/
+/public/EmadGohari_MLE_CV_2611.pdf
+
 # Local visual-review recordings (screenshots can be committed)
 /.local/visual-previews/
 *.mp4

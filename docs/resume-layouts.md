@@ -23,7 +23,7 @@ Sizes below are in points at 100% scale. Regular text uses weight 400; names, he
 | Project dates and stages | 9 | 9.25 | 9.25 |
 | Tech & Skills | 9 | 10 | 9.5 |
 | Education notes and publication metadata | 9 | 10 | 9.5 |
-| Body line spacing | 1.35 | 1.2 | 1.12 |
+| Body line spacing | 1.2 | 1.2 | 1.12 |
 
 All layouts use `Arial, 'Liberation Sans', sans-serif`. Default section headings use `Georgia, 'Liberation Serif', serif`. The checked PDFs embed Liberation Sans regular/bold and, for default headings, Liberation Serif bold. Text stays selectable and searchable.
 
@@ -35,22 +35,46 @@ Default retains contact icons, divider lines, serif section headings, inline emp
 
 ATS has no `>` heading prefixes or decorative rules. Regular ATS places the subtitle below the name, followed by an em dash with 6 pt extra spacing on each side and the full location. Compact ATS places the subtitle and a separate location line to the right of the name. Contact Info has two equal columns and two rows: email/GitHub, then LinkedIn/website. Location is not repeated in that block. Source order follows the rows; the resume body remains a single column.
 
-Regular ATS job and education titles have dates and full locations on separate lines, retaining Canada. Compact ATS places dates and locations inline after each title, separated by an em dash and a vertical bar; GPA and education notes appear as separate bullets below the title. Project dates and deployment stages remain inline after an em dash in smaller regular type. Descriptions have no inline bold emphasis; titles and field labels remain bold. Compact ATS retains the heading hierarchy and uses 9.5 pt project descriptions/highlights.
+Regular ATS job and education titles have dates and full locations on separate lines, retaining Canada. Compact ATS places dates and locations inline after each title, separated by an em dash and a vertical bar; GPA and education notes appear as separate bullets below the title. Project dates and deployment stages remain inline after an em dash in smaller regular type. Descriptions and summaries render `**bold**` source notation as bold text; titles and field labels also remain bold. Compact ATS retains the heading hierarchy and uses 9.5 pt project descriptions/highlights.
 
 | Gap or margin, pt | Default | ATS | Compact ATS |
 | --- | --- | --- | --- |
-| After header | 12, plus 8 bottom padding | 9 | 6 |
-| After section/job | 12 | 9 | 6 |
-| After section heading | 6, plus 3 bottom padding | 4 | 3 |
+| After header | 8, plus 6 bottom padding | 9 | 6 |
+| After section/job | 8 | 9 | 6 |
+| After section heading | 4, plus 3 bottom padding | 4 | 3 |
 | After skill row | 2 | 2 | 1 |
 | After job header | 6 | 4 | 3 |
 | Before Work Projects | 7 | 5 | 4 |
-| After project | 8 | 6 | 4 |
+| After project | 6 | 6 | 4 |
 | Before project description/Tech & Skills | 3 | 2 | 2 |
 | After education entry | 8 | 6 | 4 |
-| After publication | 7 | 5 | 3 |
+| After publication | 5 | 5 | 3 |
 
 Styles live in [resume-default.css](../src/styles/resume-default.css) and [resume-ats.css](../src/styles/resume-ats.css); [resume.astro](../src/pages/resume.astro) selects the stylesheet and ATS-only markup. The [PDF renderer](../scripts/generate-pdf.mjs) selects layout and density explicitly, ignoring inherited layout/density variables. `--compact` requires `--ats`.
+
+## Role-focused resume variants
+
+Three reusable variants are tracked under `output/resume_variations/`:
+
+| Directory | Source and ATS PDF | Focus |
+| --- | --- | --- |
+| `01_Senior_ML_AI` | `EmadGohari_CV_01.json`, `EmadGohari_CV_01.pdf` | Applied ML, NLP, GenAI, and agent evaluation |
+| `02_ML_Search_Relevance` | `EmadGohari_CV_02.json`, `EmadGohari_CV_02.pdf` | Search, document classification, and entity resolution |
+| `03_Data_Platforms_ML_Pipelines` | `EmadGohari_CV_03.json`, `EmadGohari_CV_03.pdf` | Data infrastructure, retraining, and ML pipelines |
+
+Each directory also contains an identical `resume.json` copy for tools that expect that filename. Keep both JSON files synchronized when editing a variant.
+
+Use the original Arial/Liberation Sans font and compact ATS profile for these PDFs. Both layouts preserve `**bold**` emphasis from the source.
+
+To regenerate the first variant, run this command from the repository root:
+
+```bash
+npm run pdf -- --ats --compact --data output/resume_variations/01_Senior_ML_AI/EmadGohari_CV_01.json --out output/resume_variations/01_Senior_ML_AI/EmadGohari_CV_01.pdf
+```
+
+Use the corresponding directory and filename for the other variants. Keep each PDF beside its JSON with the same filename stem.
+
+Temporary previews in `tmp/` and historical exports in `output/pdf/` remain local and are ignored by Git.
 
 ## Final TD and DoorDash results
 
