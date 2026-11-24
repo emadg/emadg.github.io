@@ -21,7 +21,7 @@ A personal website and portfolio for Emad Gohari, a Senior Research Engineer spe
 - Print-optimized resume page (`src/pages/resume.astro`) for PDF generation
 - PDF generation script using `puppeteer-core` + system Chrome (`scripts/generate-pdf.mjs`, `npm run pdf`)
 - Downloadable PDF resume button (downloads as `EmadGohari_MLE_CV_2026.pdf`)
-- Blog content collection schema defined (`src/content/config.ts`)
+- Blog content collection schema defined (`src/content.config.ts`)
 - Navigation header with conditional blog link (`src/components/Nav.astro`)
 - Blog listing page at `/blog` (`src/pages/blog/index.astro`)
 - Blog post pages with dynamic routing at `/blog/[slug]` (`src/pages/blog/[slug].astro`)

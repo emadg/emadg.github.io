@@ -4,8 +4,11 @@ A static Astro portfolio with a concise landing page, a detailed **My Work** pag
 
 ## Development
 
+Use Node.js 24 LTS, version 24.21.0 or newer within the 24.x release line, and npm 11 or newer.
+GitHub Pages builds use Node.js 24. The lockfile pins the tested dependency versions; use `npm ci` for reproducible installations.
+
 ```bash
-npm install
+npm ci
 npm run dev
 npm run build
 npm run preview

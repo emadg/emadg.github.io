@@ -5,6 +5,8 @@ import tailwindcss from "@tailwindcss/vite";
 
 // https://astro.build/config
 export default defineConfig({
+  // Preserve spacing between inline elements after the Astro 7 upgrade.
+  compressHTML: true,
   markdown: {
     shikiConfig: {
       themes: {

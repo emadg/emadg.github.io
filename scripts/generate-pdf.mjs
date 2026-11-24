@@ -21,7 +21,7 @@
 
 import { spawn, execSync } from 'node:child_process';
 import { resolve, dirname, isAbsolute, join } from 'node:path';
-import { existsSync, mkdirSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import puppeteer from 'puppeteer-core';
 
@@ -387,12 +387,14 @@ async function main() {
   console.log(`Rendering ${DATA ?? 'src/data/resume.json'}`);
   console.log(`Layout: ${LAYOUT}${LAYOUT === 'ats' ? ' (linear text flow)' : ''}`);
   console.log(`Starting Astro dev server on port ${PORT}…`);
-  const env = { ...process.env, FORCE_COLOR: '0', RESUME_LAYOUT: LAYOUT, RESUME_DENSITY: COMPACT ? 'compact' : 'normal' };
+  const env = { ...process.env, FORCE_COLOR: '0', ASTRO_DEV_BACKGROUND: '0', RESUME_LAYOUT: LAYOUT, RESUME_DENSITY: COMPACT ? 'compact' : 'normal' };
   if (DATA) env.RESUME_DATA = DATA;
   else delete env.RESUME_DATA;
   // Run Astro's entry point with this Node directly (not via npx) so that
   // killing `server` stops the dev server itself and the script can exit.
-  const astroBin = resolve(ROOT, 'node_modules', 'astro', 'astro.js');
+  const astroDir = resolve(ROOT, 'node_modules', 'astro');
+  const astroPackage = JSON.parse(readFileSync(resolve(astroDir, 'package.json'), 'utf8'));
+  const astroBin = resolve(astroDir, astroPackage.bin.astro);
   const server = spawn(process.execPath, [astroBin, 'dev', '--port', String(PORT)], {
     cwd: ROOT,
     stdio: ['ignore', 'pipe', 'pipe'],
@@ -454,8 +456,12 @@ async function main() {
     if (serverOutput) console.error('Server output:\n', serverOutput);
     process.exitCode = 1;
   } finally {
+    const serverClosed = server.exitCode !== null
+      ? Promise.resolve()
+      : new Promise((done) => server.once('close', done));
     server.kill('SIGTERM');
     if (browser) await browser.close();
+    await serverClosed;
   }
 }
 
