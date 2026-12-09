@@ -9,6 +9,29 @@ export async function checkVisuals({
   screenshots,
   errors,
 }) {
+  // Inspect the shipped CSS because Chromium accepts the WebKit alias.
+  await page.goto(base);
+  const styles = await page.evaluate(async () => {
+    const sheets = [...document.styleSheets].filter(
+      (sheet) => !sheet.href || new URL(sheet.href).origin === location.origin,
+    );
+    return Promise.all(sheets.map(async (sheet) =>
+      sheet.href ? (await fetch(sheet.href)).text() : sheet.ownerNode.textContent,
+    ));
+  });
+  const backplaneRules = styles.flatMap((css) =>
+    [...css.matchAll(/(?:^|[{}])\s*\.glass-backplane\s*\{([^{}]*)\}/g)]
+      .map((rule) => rule[1]),
+  );
+  for (const radius of [5, 7]) {
+    check(
+      backplaneRules.some((rule) => new RegExp(
+        `(?:^|;)\\s*backdrop-filter:\\s*blur\\(${radius}px\\)`,
+      ).test(rule)),
+      `Production reading pane retains its unprefixed ${radius}px backdrop blur`,
+    );
+  }
+
   const delay = (ms) => new Promise((done) => setTimeout(done, ms));
   const instrument = await page.evaluateOnNewDocument(() => {
     const stats = {
